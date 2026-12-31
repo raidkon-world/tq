@@ -67,5 +67,5 @@ Los argumentos con nombre también están disponibles como `$ARGS.named`. Los po
 
 ```bash
 tq --version
-# tq-0.0.1 (jq-1.8.1)
+# tq-0.0.2 (jq-1.8.1)
 ```

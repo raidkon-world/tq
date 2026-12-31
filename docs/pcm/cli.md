@@ -67,5 +67,5 @@ Named arguments still dey available as `$ARGS.named`. Positional arguments na `$
 
 ```bash
 tq --version
-# tq-0.0.1 (jq-1.8.1)
+# tq-0.0.2 (jq-1.8.1)
 ```

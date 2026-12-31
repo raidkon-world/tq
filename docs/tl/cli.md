@@ -67,5 +67,5 @@ Available din ang named argument bilang `$ARGS.named`. Ang positional argument a
 
 ```bash
 tq --version
-# tq-0.0.1 (jq-1.8.1)
+# tq-0.0.2 (jq-1.8.1)
 ```
