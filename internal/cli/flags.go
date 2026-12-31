@@ -22,7 +22,9 @@ type options struct {
 	named                                          []namedArg
 	inputFormat                                    format.Kind
 	outputFormat                                   format.Kind
+	outputFormatSet                                bool
 	csvHeader                                      bool
+	inPlace                                        bool
 	program                                        string
 	files                                          []string
 	positional                                     []string
@@ -115,6 +117,8 @@ func parseArgs(argv []string) (*options, error) {
 				opt.nullIn = true
 			case 'e':
 				opt.exitStatus = true
+			case 'i':
+				opt.inPlace = true
 			case 'b':
 				opt.binary = true
 			case 'f':
@@ -256,6 +260,7 @@ func applyLong(opt *options, name string, next func() (string, error)) error {
 			return fmt.Errorf("unknown format %q", p)
 		}
 		opt.outputFormat = k
+		opt.outputFormatSet = true
 	case "toml-input":
 		opt.inputFormat = format.TOML
 	case "yaml-input":
@@ -264,10 +269,15 @@ func applyLong(opt *options, name string, next func() (string, error)) error {
 		opt.inputFormat = format.CSV
 	case "toml-output":
 		opt.outputFormat = format.TOML
+		opt.outputFormatSet = true
 	case "yaml-output":
 		opt.outputFormat = format.YAML
+		opt.outputFormatSet = true
 	case "csv-output":
 		opt.outputFormat = format.CSV
+		opt.outputFormatSet = true
+	case "in-place":
+		opt.inPlace = true
 	case "csv-no-header":
 		opt.csvHeader = false
 	default:

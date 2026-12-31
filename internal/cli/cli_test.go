@@ -443,7 +443,7 @@ func TestRunTestsAndDefaults(t *testing.T) {
 	code, _, _ = runTQ(t, ``, "-n", "--debug-dump-disasm", "1")
 	code, out, _ = runTQ(t, `"a"`, "-r", "-a", ".")
 	_ = out
-	code, _, _ = runTQ(t, "1\n", "-R", "-c", ".", )
+	code, _, _ = runTQ(t, "1\n", "-R", "-c", ".")
 }
 
 func TestIsTerminalAndFlush(t *testing.T) {

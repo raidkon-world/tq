@@ -173,6 +173,10 @@ func TestNormalizeAndHelpers(t *testing.T) {
 	if normalize(map[any]any{1: "a"}).(map[string]any)["1"] != "a" {
 		t.Fatal("map keys")
 	}
+	got := normalize([]map[string]any{{"k": 1}}).([]any)
+	if got[0].(map[string]any)["k"] != 1 {
+		t.Fatal("array of maps")
+	}
 	ts := time.Date(2020, 1, 2, 3, 4, 5, 0, time.UTC)
 	if normalize(ts).(string) == "" {
 		t.Fatal("time")

@@ -96,7 +96,11 @@ func Encode(kind Kind, values []any, opt Options) ([]byte, error) {
 }
 
 func decodeJSON(data []byte) ([]any, error) {
-	dec := json.NewDecoder(bytes.NewReader(data))
+	prepared, err := prepareJSONForDecode(data)
+	if err != nil {
+		return nil, err
+	}
+	dec := json.NewDecoder(bytes.NewReader(prepared))
 	dec.UseNumber()
 	var out []any
 	for {
@@ -190,7 +194,8 @@ func encodeTOML(values []any) ([]byte, error) {
 	var buf bytes.Buffer
 	enc := toml.NewEncoder(&buf)
 	for i, v := range values {
-		m, ok := v.(map[string]any)
+		restored := restoreNumbers(v)
+		m, ok := restored.(map[string]any)
 		if !ok {
 			return nil, fmt.Errorf("TOML output requires an object, got %T", v)
 		}
@@ -218,7 +223,7 @@ func encodeYAML(values []any) (out []byte, err error) {
 	enc := yaml.NewEncoder(&buf)
 	enc.SetIndent(2)
 	for _, v := range values {
-		if err := yamlEncode(enc, v); err != nil {
+		if err := yamlEncode(enc, restoreNumbers(v)); err != nil {
 			return nil, err
 		}
 	}
@@ -355,6 +360,12 @@ func normalize(v any) any {
 		}
 		return out
 	case []any:
+		out := make([]any, len(t))
+		for i, val := range t {
+			out[i] = normalize(val)
+		}
+		return out
+	case []map[string]any:
 		out := make([]any, len(t))
 		for i, val := range t {
 			out[i] = normalize(val)

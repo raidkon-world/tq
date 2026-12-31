@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 JSON parsing uses the jq parser, including jq extensions such as `NaN` and `Infinity` (both become `null` after conversion to IEEE numbers, matching jq).
 
+JSON input may also contain JSONC comments (`//` and `/* */`). Strings such as `"http://example.com"` are left unchanged. When JSON output keeps the original document, those comments are preserved:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML, and CSV
 
 When a file name ends with `.toml`, `.yaml`, `.yml`, or `.csv`, `tq` selects that format automatically:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - YAML documents are converted to the jq data model. Multiple YAML documents become multiple jq inputs.
 - TOML tables become objects. TOML date-times become RFC 3339 strings.
-- Object key order from TOML/YAML is not guaranteed after conversion.
+- When output stays in the same TOML or YAML format, `tq` rewrites the original document and keeps comments.
 
 ## Output formats
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - TOML output requires each result to be an object.
 - CSV output requires each result to be an array. Arrays of objects write a header row unless `--csv-no-header` is set.
+- Same-format TOML and YAML output keeps comments from the input document.
+- JSONC comments are kept when JSON is rewritten as JSON. `-c` still writes compact JSON without comments.
+
+## In-place editing
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` writes each file through a temporary file and then replaces the original. If the filter fails, the original file stays unchanged. With `-i`, the default output format follows the file format, so a `.toml` file stays TOML.
 
 ## Filters
 

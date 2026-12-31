@@ -13,19 +13,19 @@ import (
 )
 
 const (
-	exitOK        = 0
-	exitFalsy     = 1
-	exitUsage     = 2
-	exitCompile   = 3
-	exitNoValue   = 4
-	exitUnknown   = 5
+	exitOK      = 0
+	exitFalsy   = 1
+	exitUsage   = 2
+	exitCompile = 3
+	exitNoValue = 4
+	exitUnknown = 5
 )
 
 type Runtime struct {
-	Stdin  io.Reader
-	Stdout io.Writer
-	Stderr io.Writer
-	Args0  string
+	Stdin   io.Reader
+	Stdout  io.Writer
+	Stderr  io.Writer
+	Args0   string
 	Environ func() []string
 	IsTTY   func() bool
 }
@@ -197,7 +197,21 @@ func Run(args []string, rt Runtime) int {
 		return exitOK
 	}
 
-	if opt.nullIn {
+	if opt.inPlace {
+		code, prod, last := runInPlace(eng, opt, rt, dumpopts, jqFlags)
+		produced = prod
+		lastKind = last
+		if code != exitOK {
+			final = code
+		}
+	} else if canRewriteOutput(opt) {
+		code, prod, last := runRewrite(eng, opt, rt, dumpopts, jqFlags)
+		produced = prod
+		lastKind = last
+		if code != exitOK {
+			final = code
+		}
+	} else if opt.nullIn {
 		cleanup := bindNullInput(eng, opt, rt)
 		defer cleanup()
 		code := process("null")
@@ -205,9 +219,20 @@ func Run(args []string, rt Runtime) int {
 			final = code
 		}
 	} else if useJSONCompat(opt) {
-		code := processJSONCompat(eng, opt, rt, process)
-		if code != exitOK {
-			final = code
+		jsonRT, bufErr := bufferJSONStdin(opt, rt)
+		if bufErr != nil {
+			fmt.Fprintf(rt.Stderr, "tq: %s\n", bufErr)
+			return exitUsage
+		}
+		if handled, code := tryJSONCRewrite(eng, opt, jsonRT, dumpopts, jqFlags, &produced, &lastKind); handled {
+			if code != exitOK {
+				final = code
+			}
+		} else {
+			code := processJSONCompat(eng, opt, jsonRT, process)
+			if code != exitOK {
+				final = code
+			}
 		}
 	} else {
 		values, ret := collectInputs(opt, rt)
@@ -613,21 +638,18 @@ func bindNullInput(eng *libjq.Engine, opt *options, rt Runtime) func() {
 		eng.BindInput(in)
 		var temps []string
 		if len(opt.files) == 0 {
-			if rt.Stdin == os.Stdin {
-				in.Add("-")
-			} else {
-				data, _ := readAll(rt.Stdin)
-				tmp, err := createTemp("", "tq-stdin-*")
-				if err == nil {
-					_, _ = tmp.Write(data)
-					tmp.Close()
-					temps = append(temps, tmp.Name())
-					in.Add(tmp.Name())
-				}
+			data, _ := readAll(rt.Stdin)
+			data = stripJSONCommentsOrSame(data)
+			tmp, err := createTemp("", "tq-stdin-*")
+			if err == nil {
+				_, _ = tmp.Write(data)
+				tmp.Close()
+				temps = append(temps, tmp.Name())
+				in.Add(tmp.Name())
 			}
 		} else {
 			for _, f := range opt.files {
-				in.Add(f)
+				_ = addJSONCompatFile(in, f, &temps)
 			}
 		}
 		return func() {
@@ -662,32 +684,36 @@ func processJSONCompat(eng *libjq.Engine, opt *options, rt Runtime, process func
 	}()
 
 	if len(opt.files) == 0 {
-		if rt.Stdin == os.Stdin {
-			in.Add("-")
-		} else {
-			data, err := readAll(rt.Stdin)
-			if err != nil {
-				fmt.Fprintf(rt.Stderr, "tq: %s\n", err)
-				return exitUsage
-			}
-			tmp, err := createTemp("", "tq-stdin-*")
-			if err != nil {
-				fmt.Fprintf(rt.Stderr, "tq: %s\n", err)
-				return exitUsage
-			}
-			if _, err := tmp.Write(data); err != nil {
-				tmp.Close()
-				os.Remove(tmp.Name())
-				fmt.Fprintf(rt.Stderr, "tq: %s\n", err)
-				return exitUsage
-			}
-			tmp.Close()
-			temps = append(temps, tmp.Name())
-			in.Add(tmp.Name())
+		data, err := readAll(rt.Stdin)
+		if err != nil {
+			fmt.Fprintf(rt.Stderr, "tq: %s\n", err)
+			return exitUsage
 		}
+		stripped, _, stripErr := format.StripJSONComments(data)
+		if stripErr != nil {
+			fmt.Fprintf(rt.Stderr, "tq: parse error: %s\n", stripErr)
+			return exitUnknown
+		}
+		tmp, err := createTemp("", "tq-stdin-*")
+		if err != nil {
+			fmt.Fprintf(rt.Stderr, "tq: %s\n", err)
+			return exitUsage
+		}
+		if _, err := tmp.Write(stripped); err != nil {
+			tmp.Close()
+			os.Remove(tmp.Name())
+			fmt.Fprintf(rt.Stderr, "tq: %s\n", err)
+			return exitUsage
+		}
+		tmp.Close()
+		temps = append(temps, tmp.Name())
+		in.Add(tmp.Name())
 	} else {
 		for _, f := range opt.files {
-			in.Add(f)
+			if err := addJSONCompatFile(in, f, &temps); err != nil {
+				fmt.Fprintf(rt.Stderr, "tq: parse error: %s\n", err)
+				return exitUnknown
+			}
 		}
 	}
 

@@ -85,6 +85,7 @@ Command options:
       --jsonargs            consume remaining arguments as positional
                             JSON values;
   -e, --exit-status         set exit status code based on the output;
+  -i, --in-place            edit files in place; JSONC/TOML/YAML comments are kept;
   -b, --binary              accepted for jq compatibility;
   -V, --version             show the version;
       --build-configuration show tq's build configuration;
@@ -99,6 +100,8 @@ Command options:
       --yaml-output         write output as YAML;
       --csv-output          write output as CSV;
       --csv-no-header       treat CSV as arrays instead of objects;
+      --in-place            same as -i; rewrite files and keep JSONC/TOML/YAML comments;
+                            JSON input may include JSONC comments (// and /* */);
 
 Named arguments are also available as $ARGS.named[], while
 positional arguments are available as $ARGS.positional[].

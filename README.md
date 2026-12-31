@@ -85,6 +85,16 @@ Default input is JSON, matching `jq`. Files ending in `.toml`, `.yaml`, `.yml`, 
 
 Default output is JSON. Use `--output-format yaml|toml|csv` or `--yaml-output`, `--toml-output`, `--csv-output`.
 
+JSON input accepts JSONC comments (`//` and `/* */`). When the input and output formats match, `tq` rewrites the original JSONC, TOML, or YAML document and keeps comments, key order, and unchanged text. Use `-i` / `--in-place` to edit files safely:
+
+```bash
+tq '.port = 9090' config.json
+tq --toml-output '.port = 9090' config.toml
+tq -i '.port = 9090' config.toml
+tq -i '.port = 9090' config.yaml
+tq -i '.port = 9090' config.json
+```
+
 CSV uses the first row as a header unless `--csv-no-header` is set. CSV fields are strings.
 
 More examples: [docs/en/usage.md](docs/en/usage.md)
