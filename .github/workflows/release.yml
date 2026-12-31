@@ -46,15 +46,28 @@ jobs:
 
       - name: Create tag
         if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag="v${{ steps.meta.outputs.version }}"
-          if git rev-parse "$tag" >/dev/null 2>&1; then
-            echo "tag $tag already exists" >&2
-            exit 1
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git rev-parse "$tag" >/dev/null 2>&1; then
+            existing="$(git rev-parse "$tag^{}")"
+            head="$(git rev-parse HEAD)"
+            if [ "$existing" = "$head" ]; then
+              echo "tag $tag already exists on this commit"
+              exit 0
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "tag $tag already exists on $existing and a GitHub Release is published" >&2
+              exit 1
+            fi
+            echo "moving unpublished tag $tag from $existing to $head"
+            git push origin ":refs/tags/$tag"
+            git tag -d "$tag" >/dev/null 2>&1 || true
+          fi
           git tag -a "$tag" -m "Release $tag"
           git push origin "$tag"
 
@@ -132,7 +145,7 @@ jobs:
           msystem: ${{ matrix.goarch == 'arm64' && 'CLANGARM64' || 'MINGW64' }}
           install: >-
             ${{ matrix.goarch == 'arm64' && 'mingw-w64-clang-aarch64-gcc' || 'mingw-w64-x86_64-gcc' }}
-            make tar gzip
+            make tar gzip diffutils
 
       - name: Build Unix binary
         if: runner.os != 'Windows'
@@ -147,7 +160,11 @@ jobs:
         env:
           GOOS: windows
           GOARCH: ${{ matrix.goarch }}
-        run: bash scripts/build-release.sh
+        run: |
+          export PATH="$(cygpath -u "${GOROOT}")/bin:${PATH}"
+          command -v go
+          go version
+          bash scripts/build-release.sh
 
       - name: Upload binary
         uses: actions/upload-artifact@v4
