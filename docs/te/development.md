@@ -1,0 +1,55 @@
+# అభివృద్ధి, పరీక్షలు మరియు విడుదలలు
+
+## రిపోజిటరీ నిర్మాణం
+
+```text
+cmd/tq/                 CLI ప్రవేశ బిందువు
+internal/cli/           ఫ్లాగ్ పార్సింగ్ మరియు రన్‌టైమ్
+internal/format/        TOML, YAML మరియు CSV మార్పిడి
+internal/libjq/         libjqకు CGO వంతెన
+third_party/            చేర్చిన jq 1.8.1 సోర్స్‌లు
+docs/<lang>/            భాష వారీగా పత్రాలు
+install.sh              Unix ఇన్‌స్టాలర్
+install.bat             Windows ఇన్‌స్టాలర్
+```
+
+## బిల్డ్
+
+```bash
+make          # libjq మరియు bin/tq నిర్మించండి
+make test     # యూనిట్ పరీక్షలు
+make cover    # పరీక్షలు; కవరేజ్ 100% కంటే తక్కువైతే విఫలం
+make clean
+```
+
+`internal/libjq` `libjq`ను చుట్టుతుంది ఎందుకంటే `tq` ఫిల్టర్‌లను నిజమైన jq ఇంజిన్‌తో నడుపుతుంది. ఇదే భాషను jq 1.8.1తో అనుకూలంగా ఉంచుతుంది.
+
+## పరీక్షలు
+
+ప్రాజెక్ట్ Go ప్యాకేజీల **100%** స్టేట్‌మెంట్ కవరేజ్ కోరుతుంది:
+
+```bash
+make cover
+```
+
+CI `master`కు ప్రతి push మరియు pull requestపై అదే లక్ష్యాన్ని నడుపుతుంది.
+
+## విడుదలలు
+
+**Release** వర్క్‌ఫ్లో:
+
+1. `v0.0.1` వంటి వెర్షన్‌తో మాన్యువల్‌గా ప్రారంభించినప్పుడు ట్యాగ్ సృష్టిస్తుంది, లేదా పుష్ చేసిన `v*` ట్యాగ్ నుండి నడుస్తుంది.
+2. పరీక్షలు నడుపుతుంది.
+3. Linux, macOS మరియు Windows కోసం amd64 మరియు arm64 విడుదల బైనరీలను నిర్మిస్తుంది.
+4. ఈ ఫైళ్లతో GitHub Release ప్రచురిస్తుంది:
+   - `tq.linux.amd64`, `tq.linux.arm64`
+   - `tq.darwin.amd64`, `tq.darwin.arm64`
+   - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`
+   - `tq-src.tar.gz`
+   - `install.sh`, `install.bat`, `SHA256SUMS`
+
+## లైసెన్స్
+
+`tq` **MIT లైసెన్స్** కింద విడుదలైంది. చూడండి [LICENSE](../../LICENSE).
+
+`tq` jq 1.8.1ను పొందుపరుస్తుంది, అది కూడా MIT లైసెన్స్. చూడండి [NOTICE](../../NOTICE).

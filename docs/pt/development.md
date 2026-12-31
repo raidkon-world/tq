@@ -1,0 +1,55 @@
+# Desenvolvimento, testes e lançamentos
+
+## Estrutura do repositório
+
+```text
+cmd/tq/                 Ponto de entrada da CLI
+internal/cli/           Análise de opções e execução
+internal/format/        Conversão de TOML, YAML e CSV
+internal/libjq/         Ponte CGO para libjq
+third_party/            Fontes do jq 1.8.1 incluídas
+docs/<lang>/            Documentação por idioma
+install.sh              Instalador Unix
+install.bat             Instalador Windows
+```
+
+## Compilação
+
+```bash
+make          # compilar libjq e bin/tq
+make test     # testes unitários
+make cover    # testes; falha se a cobertura for inferior a 100%
+make clean
+```
+
+`internal/libjq` envolve `libjq` porque o `tq` executa filtros com o motor real do jq. Isso mantém a linguagem compatível com o jq 1.8.1.
+
+## Testes
+
+O projeto exige cobertura de instruções de **100%** dos pacotes Go:
+
+```bash
+make cover
+```
+
+A CI executa o mesmo alvo em cada push e pull request para `master`.
+
+## Lançamentos
+
+O fluxo **Release**:
+
+1. Cria uma etiqueta quando iniciado manualmente com uma versão como `v0.0.1`, ou executa a partir de uma etiqueta `v*` enviada.
+2. Executa os testes.
+3. Compila binários de lançamento para Linux, macOS e Windows em amd64 e arm64.
+4. Publica um GitHub Release com:
+   - `tq.linux.amd64`, `tq.linux.arm64`
+   - `tq.darwin.amd64`, `tq.darwin.arm64`
+   - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`
+   - `tq-src.tar.gz`
+   - `install.sh`, `install.bat`, `SHA256SUMS`
+
+## Licença
+
+O `tq` é lançado sob a **licença MIT**. Veja [LICENSE](../../LICENSE).
+
+O `tq` incorpora o jq 1.8.1, que também tem licença MIT. Veja [NOTICE](../../NOTICE).

@@ -1,0 +1,8 @@
+/.deps/
+/bin/
+/dist/
+*.exe
+coverage.out
+coverage.html
+.idea/
+.vscode/

@@ -1,0 +1,55 @@
+# Pengembangan, pengujian, dan rilis
+
+## Tata letak repositori
+
+```text
+cmd/tq/                 Titik masuk CLI
+internal/cli/           Penguraian bendera dan runtime
+internal/format/        Konversi TOML, YAML, dan CSV
+internal/libjq/         Jembatan CGO ke libjq
+third_party/            Sumber jq 1.8.1 yang disertakan
+docs/<lang>/            Dokumentasi menurut bahasa
+install.sh              Pemasang Unix
+install.bat             Pemasang Windows
+```
+
+## Bangun
+
+```bash
+make          # bangun libjq dan bin/tq
+make test     # uji unit
+make cover    # uji; gagal jika cakupan di bawah 100%
+make clean
+```
+
+`internal/libjq` membungkus `libjq` karena `tq` menjalankan filter dengan mesin jq yang sesungguhnya. Itulah yang menjaga bahasa tetap kompatibel dengan jq 1.8.1.
+
+## Pengujian
+
+Proyek mensyaratkan cakupan pernyataan **100%** pada paket Go:
+
+```bash
+make cover
+```
+
+CI menjalankan target yang sama pada setiap push dan pull request ke `master`.
+
+## Rilis
+
+Alur kerja **Release**:
+
+1. Membuat tag saat dijalankan secara manual dengan versi seperti `v0.0.1`, atau berjalan dari tag `v*` yang didorong.
+2. Menjalankan pengujian.
+3. Membangun biner rilis untuk Linux, macOS, dan Windows pada amd64 dan arm64.
+4. Menerbitkan GitHub Release dengan:
+   - `tq.linux.amd64`, `tq.linux.arm64`
+   - `tq.darwin.amd64`, `tq.darwin.arm64`
+   - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`
+   - `tq-src.tar.gz`
+   - `install.sh`, `install.bat`, `SHA256SUMS`
+
+## Lisensi
+
+`tq` dirilis di bawah **Lisensi MIT**. Lihat [LICENSE](../../LICENSE).
+
+`tq` menyematkan jq 1.8.1, yang juga berlisensi MIT. Lihat [NOTICE](../../NOTICE).

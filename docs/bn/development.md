@@ -1,0 +1,55 @@
+# উন্নয়ন, পরীক্ষা ও রিলিজ
+
+## রিপোজিটরি বিন্যাস
+
+```text
+cmd/tq/                 CLI প্রবেশবিন্দু
+internal/cli/           ফ্ল্যাগ পার্সিং ও রানটাইম
+internal/format/        TOML, YAML ও CSV রূপান্তর
+internal/libjq/         libjq-এ CGO সেতু
+third_party/            অন্তর্ভুক্ত jq 1.8.1 সোর্স
+docs/<lang>/            ভাষা অনুযায়ী নথি
+install.sh              Unix ইনস্টলার
+install.bat             Windows ইনস্টলার
+```
+
+## বিল্ড
+
+```bash
+make          # libjq ও bin/tq বিল্ড করুন
+make test     # ইউনিট পরীক্ষা
+make cover    # পরীক্ষা; কভারেজ ১০০%-এর নিচে হলে ব্যর্থ
+make clean
+```
+
+`internal/libjq` `libjq` কে মোড়ে কারণ `tq` ফিল্টার আসল jq ইঞ্জিন দিয়ে চালায়। এটাই ভাষাকে jq 1.8.1-এর সাথে সামঞ্জস্যপূর্ণ রাখে।
+
+## পরীক্ষা
+
+প্রকল্প Go প্যাকেজের **১০০%** স্টেটমেন্ট কভারেজ চায়:
+
+```bash
+make cover
+```
+
+CI `master`-এ প্রতিটি push ও pull request-এ একই লক্ষ্য চালায়।
+
+## রিলিজ
+
+**Release** ওয়ার্কফ্লো:
+
+1. `v0.0.1`-এর মতো সংস্করণ দিয়ে ম্যানুয়ালি চালালে ট্যাগ তৈরি করে, অথবা পুশ করা `v*` ট্যাগ থেকে চলে।
+2. পরীক্ষা চালায়।
+3. Linux, macOS ও Windows-এর amd64 ও arm64-এর জন্য রিলিজ বাইনারি বিল্ড করে।
+4. এই ফাইলসহ GitHub Release প্রকাশ করে:
+   - `tq.linux.amd64`, `tq.linux.arm64`
+   - `tq.darwin.amd64`, `tq.darwin.arm64`
+   - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`
+   - `tq-src.tar.gz`
+   - `install.sh`, `install.bat`, `SHA256SUMS`
+
+## লাইসেন্স
+
+`tq` **MIT লাইসেন্স**-এর অধীনে প্রকাশিত। দেখুন [LICENSE](../../LICENSE).
+
+`tq` jq 1.8.1 অন্তর্ভুক্ত করে, যাও MIT লাইসেন্সপ্রাপ্ত। দেখুন [NOTICE](../../NOTICE).

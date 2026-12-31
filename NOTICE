@@ -1,0 +1,4 @@
+tq embeds jq 1.8.1 (https://github.com/jqlang/jq) via CGO/libjq.
+
+jq is copyright (C) 2012 Stephen Dolan and contributors, MIT license.
+See third_party/jq-1.8.1.tar.gz for the upstream sources and COPYING.
