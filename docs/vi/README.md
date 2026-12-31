@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - Đầu vào mặc định là JSON, giống `jq`.
 - Tệp kết thúc bằng `.toml`, `.yaml`, `.yml` hoặc `.csv` được nhận diện tự động.
 - Đầu ra mặc định là JSON. Đầu ra YAML, TOML và CSV có sẵn qua cờ.
+- Đầu vào JSON chấp nhận chú thích JSONC (`//` và `/* */`). Đầu ra JSONC/TOML/YAML cùng định dạng giữ chú thích. `-i` sửa tệp tại chỗ.
 - Ngôn ngữ bộ lọc là jq. Xem [sổ tay jq](https://jqlang.org/manual/) cho chính ngôn ngữ đó.
 
 ## Ví dụ nhanh

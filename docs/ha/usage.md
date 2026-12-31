@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 Binciken JSON yana amfani da mai bincike na jq, har da ƙarin jq kamar `NaN` da `Infinity` (duka biyu sun zama `null` bayan canzawa zuwa lambobin IEEE, kamar jq).
 
+Shigarwar JSON na iya ƙunsar sharhin JSONC (`//` da `/* */`). Kirtani kamar `"http://example.com"` ba sa canzawa. Idan fitarwar JSON ta riƙe ainihin takarda, waɗannan sharhi suna kasancewa:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML da CSV
 
 Lokacin da sunan fayil ya ƙare da `.toml`, `.yaml`, `.yml`, ko `.csv`, `tq` yana zaɓar wannan tsarin ta atomatik:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - Takardun YAML ana canza su zuwa samfurin bayanan jq. Takardun YAML da yawa sun zama shigarwar jq da yawa.
 - Teburin TOML sun zama abubuwa. Kwanan wata da lokacin TOML sun zama kirtanin RFC 3339.
-- Tsarin maɓallan abu daga TOML/YAML ba a tabbatar da shi ba bayan canzawa.
+- Idan fitarwa ta kasance a tsarin TOML ko YAML iri ɗaya, `tq` yana sake rubuta ainihin takarda kuma yana riƙe sharhi.
 
 ## Tsarukan fitarwa
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - Fitarwar TOML tana buƙatar kowane sakamako ya zama abu.
 - Fitarwar CSV tana buƙatar kowane sakamako ya zama jeri. Jerin abubuwa suna rubuta layin take sai dai idan an saita `--csv-no-header`.
+- Fitarwar TOML da YAML mai iri ɗaya tana riƙe sharhin takardar shigarwa.
+- Ana riƙe sharhin JSONC idan an sake rubuta JSON a matsayin JSON. `-c` har yanzu yana rubuta JSON mai taƙaitawa ba tare da sharhi ba.
+
+## Gyara a wuri
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` yana rubuta kowane fayil ta fayil na ɗan lokaci sannan ya maye gurbin asali. Idan tacewa ta gaza, ainihin fayil ba ya canzawa. Da `-i`, tsarin fitarwa na tsoho yana bin tsarin fayil, don haka fayil ɗin `.json` ya kasance JSON kuma fayil ɗin `.toml` ya kasance TOML.
 
 ## Tacewa
 

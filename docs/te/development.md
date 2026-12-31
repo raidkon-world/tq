@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI ప్రవేశ బిందువు
 internal/cli/           ఫ్లాగ్ పార్సింగ్ మరియు రన్‌టైమ్
-internal/format/        TOML, YAML మరియు CSV మార్పిడి
+internal/format/        JSON, TOML, YAML మరియు CSV మార్పిడి
 internal/libjq/         libjqకు CGO వంతెన
 third_party/            చేర్చిన jq 1.8.1 సోర్స్‌లు
 docs/<lang>/            భాష వారీగా పత్రాలు

@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - Masukan bawaan adalah JSON, sama seperti `jq`.
 - Berkas yang berakhiran `.toml`, `.yaml`, `.yml`, atau `.csv` dideteksi secara otomatis.
 - Keluaran bawaan adalah JSON. Keluaran YAML, TOML, dan CSV tersedia melalui bendera.
+- Masukan JSON menerima komentar JSONC (`//` dan `/* */`). Keluaran JSONC/TOML/YAML dengan format yang sama mempertahankan komentar. `-i` menyunting berkas di tempat.
 - Bahasa filter adalah jq. Lihat [manual jq](https://jqlang.org/manual/) untuk bahasanya sendiri.
 
 ## Contoh singkat

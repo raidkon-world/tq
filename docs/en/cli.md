@@ -1,6 +1,6 @@
 # Command-line reference
 
-`tq --help` prints the full option list. Options match jq 1.8.1, plus format flags.
+`tq --help` prints the full option list. Options match jq 1.8.1, plus format flags and `-i` / `--in-place`.
 
 ## jq-compatible options
 

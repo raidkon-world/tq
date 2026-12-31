@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - 기본 입력은 `jq`와 같이 JSON입니다.
 - `.toml`, `.yaml`, `.yml`, `.csv`로 끝나는 파일은 자동으로 감지됩니다.
 - 기본 출력은 JSON입니다. YAML, TOML, CSV 출력은 플래그로 사용할 수 있습니다.
+- JSON 입력은 JSONC 주석(`//` 및 `/* */`)을 허용합니다. 같은 형식의 JSONC/TOML/YAML 출력은 주석을 유지합니다. `-i`는 파일을 제자리에서 편집합니다.
 - 필터 언어는 jq입니다. 언어 자체는 [jq 설명서](https://jqlang.org/manual/)를 보십시오.
 
 ## 빠른 예제

@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 Điểm vào CLI
 internal/cli/           Phân tích cờ và lúc chạy
-internal/format/        Chuyển đổi TOML, YAML và CSV
+internal/format/        Chuyển đổi JSON, TOML, YAML và CSV
 internal/libjq/         Cầu CGO tới libjq
 third_party/            Mã nguồn jq 1.8.1 đi kèm
 docs/<lang>/            Tài liệu theo ngôn ngữ

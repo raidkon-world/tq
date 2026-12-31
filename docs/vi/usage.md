@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 Phân tích JSON dùng bộ phân tích jq, gồm các mở rộng jq như `NaN` và `Infinity` (cả hai thành `null` sau khi chuyển sang số IEEE, khớp jq).
 
+Đầu vào JSON cũng có thể chứa chú thích JSONC (`//` và `/* */`). Chuỗi như `"http://example.com"` không bị đổi. Khi đầu ra JSON giữ tài liệu gốc, các chú thích đó được bảo toàn:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML và CSV
 
 Khi tên tệp kết thúc bằng `.toml`, `.yaml`, `.yml` hoặc `.csv`, `tq` chọn định dạng đó tự động:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - Tài liệu YAML được chuyển sang mô hình dữ liệu jq. Nhiều tài liệu YAML thành nhiều đầu vào jq.
 - Bảng TOML thành đối tượng. Ngày giờ TOML thành chuỗi RFC 3339.
-- Thứ tự khóa đối tượng từ TOML/YAML không được bảo đảm sau khi chuyển đổi.
+- Khi đầu ra vẫn ở cùng định dạng TOML hoặc YAML, `tq` viết lại tài liệu gốc và giữ chú thích.
 
 ## Định dạng đầu ra
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - Đầu ra TOML yêu cầu mỗi kết quả là một đối tượng.
 - Đầu ra CSV yêu cầu mỗi kết quả là một mảng. Mảng đối tượng ghi hàng tiêu đề trừ khi đặt `--csv-no-header`.
+- Đầu ra TOML và YAML cùng định dạng giữ chú thích từ tài liệu đầu vào.
+- Chú thích JSONC được giữ khi JSON được viết lại thành JSON. `-c` vẫn ghi JSON gọn không chú thích.
+
+## Sửa tại chỗ
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` ghi mỗi tệp qua tệp tạm rồi thay thế bản gốc. Nếu bộ lọc thất bại, tệp gốc không đổi. Với `-i`, định dạng đầu ra mặc định theo định dạng tệp, nên tệp `.json` vẫn là JSON và tệp `.toml` vẫn là TOML.
 
 ## Bộ lọc
 

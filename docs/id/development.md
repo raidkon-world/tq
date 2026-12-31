@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 Titik masuk CLI
 internal/cli/           Penguraian bendera dan runtime
-internal/format/        Konversi TOML, YAML, dan CSV
+internal/format/        Konversi JSON, TOML, YAML, dan CSV
 internal/libjq/         Jembatan CGO ke libjq
 third_party/            Sumber jq 1.8.1 yang disertakan
 docs/<lang>/            Dokumentasi menurut bahasa

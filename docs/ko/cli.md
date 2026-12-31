@@ -54,6 +54,7 @@
 | `--yaml-output` | 다음과 같음 `--output-format yaml`. |
 | `--csv-output` | 다음과 같음 `--output-format csv`. |
 | `--csv-no-header` | CSV를 객체가 아닌 배열로 취급합니다. |
+| `-i`, `--in-place` | 입력 파일을 다시 씁니다. 같은 형식의 JSONC/TOML/YAML 출력은 주석을 유지합니다. |
 
 ## 환경
 

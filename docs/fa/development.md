@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 نقطهٔ ورود CLI
 internal/cli/           تجزیهٔ پرچم و زمان اجرا
-internal/format/        تبدیل TOML، YAML و CSV
+internal/format/        تبدیل JSON، TOML، YAML و CSV
 internal/libjq/         پل CGO به libjq
 third_party/            منابع همراه jq 1.8.1
 docs/<lang>/            مستندات بر اساس زبان

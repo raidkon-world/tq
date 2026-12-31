@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 Kuingia kwa CLI
 internal/cli/           Uchanganuzi wa bendera na utekelezaji
-internal/format/        Ubadilishaji wa TOML, YAML, na CSV
+internal/format/        Ubadilishaji wa JSON, TOML, YAML, na CSV
 internal/libjq/         Daraja la CGO hadi libjq
 third_party/            Chanzo cha jq 1.8.1 kilichojumuishwa
 docs/<lang>/            Nyaraka kwa lugha

@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 El análisis JSON usa el analizador de jq, incluidas extensiones como `NaN` e `Infinity` (ambos se convierten en `null` tras pasar a números IEEE, igual que jq).
 
+La entrada JSON también puede contener comentarios JSONC (`//` y `/* */`). Las cadenas como `"http://example.com"` no se modifican. Cuando la salida JSON conserva el documento original, esos comentarios se mantienen:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML y CSV
 
 Cuando el nombre de archivo termina en `.toml`, `.yaml`, `.yml` o `.csv`, `tq` selecciona ese formato automáticamente:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - Los documentos YAML se convierten al modelo de datos de jq. Varios documentos YAML se convierten en varias entradas jq.
 - Las tablas TOML se convierten en objetos. Las fechas y horas TOML se convierten en cadenas RFC 3339.
-- El orden de las claves de objetos TOML/YAML no está garantizado tras la conversión.
+- Cuando la salida permanece en el mismo formato TOML o YAML, `tq` reescribe el documento original y conserva los comentarios.
 
 ## Formatos de salida
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - La salida TOML exige que cada resultado sea un objeto.
 - La salida CSV exige que cada resultado sea un arreglo. Los arreglos de objetos escriben una fila de encabezado salvo que se indique `--csv-no-header`.
+- La salida TOML y YAML del mismo formato conserva los comentarios del documento de entrada.
+- Los comentarios JSONC se conservan cuando JSON se reescribe como JSON. `-c` sigue escribiendo JSON compacto sin comentarios.
+
+## Edición in situ
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` escribe cada archivo mediante un archivo temporal y luego sustituye el original. Si el filtro falla, el archivo original no cambia. Con `-i`, el formato de salida predeterminado sigue el formato del archivo, de modo que un archivo `.json` sigue siendo JSON y un archivo `.toml` sigue siendo TOML.
 
 ## Filtros
 

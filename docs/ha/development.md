@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 Ƙofar shiga CLI
 internal/cli/           Binciken tuta da lokacin aiki
-internal/format/        Canza TOML, YAML, da CSV
+internal/format/        Canza JSON, TOML, YAML, da CSV
 internal/libjq/         Gadar CGO zuwa libjq
 third_party/            Tushen jq 1.8.1 da aka haɗa
 docs/<lang>/            Takardu bisa harshe

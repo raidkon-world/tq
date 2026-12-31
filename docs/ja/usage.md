@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 JSON の解析は jq パーサを使い、`NaN` や `Infinity` などの jq 拡張も含みます（IEEE 数値へ変換した後、どちらも `null` になり、jq と同じです）。
 
+JSON 入力には JSONC コメント（`//` と `/* */`）も含められます。`"http://example.com"` のような文字列はそのままです。JSON 出力が元の文書を保つ場合、それらのコメントは保持されます:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML および CSV
 
 ファイル名が `.toml`、`.yaml`、`.yml`、`.csv` で終わるとき、`tq` はその形式を自動選択します:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - YAML 文書は jq のデータモデルへ変換されます。複数の YAML 文書は複数の jq 入力になります。
 - TOML のテーブルはオブジェクトになります。TOML の日時は RFC 3339 文字列になります。
-- 変換後の TOML/YAML オブジェクトのキー順は保証されません。
+- 出力が同じ TOML または YAML 形式のままなら、`tq` は元の文書を書き換え、コメントを保持します。
 
 ## 出力形式
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - TOML 出力では各結果がオブジェクトである必要があります。
 - CSV 出力では各結果が配列である必要があります。オブジェクトの配列は `--csv-no-header` が無い限りヘッダ行を書き出します。
+- 同じ形式の TOML および YAML 出力は入力文書のコメントを保持します。
+- JSON を JSON として書き換えるとき JSONC コメントは保持されます。`-c` は引き続きコメントなしのコンパクト JSON を書き出します。
+
+## その場での編集
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` は各ファイルを一時ファイル経由で書き、その後元のファイルを置き換えます。フィルタが失敗した場合、元のファイルは変わりません。`-i` では既定の出力形式がファイル形式に従うため、`.json` ファイルは JSON のまま、`.toml` ファイルは TOML のままです。
 
 ## フィルタ
 

@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI giriş noktası
 internal/cli/           Bayrak ayrıştırma ve çalışma zamanı
-internal/format/        TOML, YAML ve CSV dönüşümü
+internal/format/        JSON, TOML, YAML ve CSV dönüşümü
 internal/libjq/         libjq için CGO köprüsü
 third_party/            Gömülü jq 1.8.1 kaynakları
 docs/<lang>/            Dile göre belgelendirme

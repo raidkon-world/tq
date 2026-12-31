@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - L’entrée par défaut est JSON, comme pour `jq`.
 - Les fichiers se terminant par `.toml`, `.yaml`, `.yml` ou `.csv` sont détectés automatiquement.
 - La sortie par défaut est JSON. Les sorties YAML, TOML et CSV sont disponibles via des options.
+- L’entrée JSON accepte les commentaires JSONC (`//` et `/* */`). Une sortie JSONC/TOML/YAML de même format conserve les commentaires. `-i` modifie les fichiers sur place.
 - Le langage de filtres est jq. Voir le [manuel jq](https://jqlang.org/manual/) pour le langage lui-même.
 
 ## Exemples rapides

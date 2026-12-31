@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - 預設輸入係 JSON，同 `jq` 一樣。
 - 以 `.toml`、`.yaml`、`.yml` 或 `.csv` 結尾嘅檔案會自動辨識。
 - 預設輸出係 JSON。YAML、TOML 同 CSV 輸出可以透過選項使用。
+- JSON 輸入接受 JSONC 註解（`//` 同 `/* */`）。相同格式嘅 JSONC/TOML/YAML 輸出會保留註解。`-i` 會就地編輯檔案。
 - 過濾器語言係 jq。語言本身請睇 [jq 手冊](https://jqlang.org/manual/)。
 
 ## 快速例子

@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 L’analyse JSON utilise l’analyseur jq, y compris les extensions jq telles que `NaN` et `Infinity` (les deux deviennent `null` après conversion en nombres IEEE, comme jq).
 
+L’entrée JSON peut aussi contenir des commentaires JSONC (`//` et `/* */`). Les chaînes comme `"http://example.com"` restent inchangées. Lorsque la sortie JSON conserve le document d’origine, ces commentaires sont préservés :
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML et CSV
 
 Lorsqu’un nom de fichier se termine par `.toml`, `.yaml`, `.yml` ou `.csv`, `tq` sélectionne ce format automatiquement :
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - Les documents YAML sont convertis vers le modèle de données jq. Plusieurs documents YAML deviennent plusieurs entrées jq.
 - Les tables TOML deviennent des objets. Les dates-heures TOML deviennent des chaînes RFC 3339.
-- L’ordre des clés d’objets TOML/YAML n’est pas garanti après conversion.
+- Lorsque la sortie reste dans le même format TOML ou YAML, `tq` réécrit le document d’origine et conserve les commentaires.
 
 ## Formats de sortie
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - La sortie TOML exige que chaque résultat soit un objet.
 - La sortie CSV exige que chaque résultat soit un tableau. Les tableaux d’objets écrivent une ligne d’en-tête sauf si `--csv-no-header` est défini.
+- Une sortie TOML et YAML de même format conserve les commentaires du document d’entrée.
+- Les commentaires JSONC sont conservés lorsque JSON est réécrit en JSON. `-c` écrit toujours du JSON compact sans commentaires.
+
+## Modification sur place
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` écrit chaque fichier via un fichier temporaire puis remplace l’original. Si le filtre échoue, le fichier d’origine reste inchangé. Avec `-i`, le format de sortie par défaut suit le format du fichier, de sorte qu’un fichier `.json` reste JSON et qu’un fichier `.toml` reste TOML.
 
 ## Filtres
 

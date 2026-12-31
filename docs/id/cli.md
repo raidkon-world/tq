@@ -54,6 +54,7 @@ Argumen bernama juga tersedia sebagai `$ARGS.named`. Argumen posisional adalah `
 | `--yaml-output` | Sama dengan `--output-format yaml`. |
 | `--csv-output` | Sama dengan `--output-format csv`. |
 | `--csv-no-header` | Perlakukan CSV sebagai larik, bukan objek. |
+| `-i`, `--in-place` | Menulis ulang berkas masukan. Keluaran JSONC/TOML/YAML dengan format yang sama mempertahankan komentar. |
 
 ## Lingkungan
 

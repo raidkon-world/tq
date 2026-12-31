@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - Varsayılan girdi, `jq` ile aynı şekilde JSON’dur.
 - `.toml`, `.yaml`, `.yml` veya `.csv` ile biten dosyalar otomatik algılanır.
 - Varsayılan çıktı JSON’dur. YAML, TOML ve CSV çıktısı bayraklarla kullanılabilir.
+- JSON girdisi JSONC yorumlarını (`//` ve `/* */`) kabul eder. Aynı biçimdeki JSONC/TOML/YAML çıktısı yorumları korur. `-i` dosyaları yerinde düzenler.
 - Süzgeç dili jq’dur. Dilin kendisi için [jq kılavuzuna](https://jqlang.org/manual/) bakın.
 
 ## Hızlı örnekler

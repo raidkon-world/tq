@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 Uchanganuzi wa JSON hutumia kichanganuzi cha jq, pamoja na viendelezi vya jq kama `NaN` na `Infinity` (vyote viwili huwa `null` baada ya kubadilishwa kuwa nambari za IEEE, kama jq).
 
+Ingizo la JSON linaweza pia kuwa na maoni ya JSONC (`//` na `/* */`). Mifuatano kama `"http://example.com"` haibadiliki. Pato la JSON linapohifadhi hati asili, maoni hayo yanabaki:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML na CSV
 
 Jina la faili linapoishia kwa `.toml`, `.yaml`, `.yml`, au `.csv`, `tq` huchagua muundo huo kiotomatiki:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - Hati za YAML hubadilishwa kuwa modeli ya data ya jq. Hati nyingi za YAML huwa ingizo nyingi za jq.
 - Jedwali za TOML huwa vitu. Tarehe na saa za TOML huwa mifuatano ya RFC 3339.
-- Mpangilio wa funguo za vitu kutoka TOML/YAML hauhakikishwi baada ya ubadilishaji.
+- Pato linapobaki katika umbizo lile lile la TOML au YAML, `tq` huandika upya hati asili na kuhifadhi maoni.
 
 ## Miundo ya pato
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - Pato la TOML linahitaji kila matokeo kuwa kitu.
 - Pato la CSV linahitaji kila matokeo kuwa safu. Safu za vitu huandika safu ya kichwa isipokuwa `--csv-no-header` imewekwa.
+- Pato la TOML na YAML la umbizo lile lile linahifadhi maoni kutoka hati ya ingizo.
+- Maoni ya JSONC yanahifadhiwa JSON inapoandikwa upya kama JSON. `-c` bado huandika JSON fupi bila maoni.
+
+## Uhariri papo hapo
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` huandika kila faili kupitia faili la muda kisha hubadilisha asili. Kichujio kikishindwa, faili asili hubaki bila kubadilika. Kwa `-i`, umbizo chaguomsingi la pato hufuata umbizo la faili, hivyo faili `.json` hubaki JSON na faili `.toml` hubaki TOML.
 
 ## Vichujio
 

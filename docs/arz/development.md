@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 نقطة دخول واجهة الأوامر
 internal/cli/           تحليل الخيارات والتشغيل
-internal/format/        تحويل TOML وYAML وCSV
+internal/format/        تحويل JSON وTOML وYAML وCSV
 internal/libjq/         جسر CGO لـ libjq
 third_party/            مصادر jq 1.8.1 المضمّنة
 docs/<lang>/            التوثيق حسب اللغة

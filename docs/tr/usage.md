@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 JSON ayrıştırması jq ayrıştırıcısını kullanır; `NaN` ve `Infinity` gibi jq uzantıları dahildir (IEEE sayılara dönüştükten sonra ikisi de `null` olur, jq ile aynı).
 
+JSON girdisi JSONC yorumları (`//` ve `/* */`) da içerebilir. `"http://example.com"` gibi dizeler değişmez. JSON çıktısı özgün belgeyi koruduğunda bu yorumlar saklanır:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML ve CSV
 
 Dosya adı `.toml`, `.yaml`, `.yml` veya `.csv` ile bittiğinde `tq` o biçimi otomatik seçer:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - YAML belgeleri jq veri modeline dönüştürülür. Birden fazla YAML belgesi birden fazla jq girdisi olur.
 - TOML tabloları nesne olur. TOML tarih-saatleri RFC 3339 dizeleri olur.
-- Dönüşümden sonra TOML/YAML nesne anahtar sırası garanti edilmez.
+- Çıktı aynı TOML veya YAML biçiminde kaldığında `tq` özgün belgeyi yeniden yazar ve yorumları korur.
 
 ## Çıktı biçimleri
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - TOML çıktısı her sonucun bir nesne olmasını gerektirir.
 - CSV çıktısı her sonucun bir dizi olmasını gerektirir. Nesne dizileri, `--csv-no-header` ayarlanmadıkça bir başlık satırı yazar.
+- Aynı biçimdeki TOML ve YAML çıktısı girdi belgesindeki yorumları korur.
+- JSON, JSON olarak yeniden yazıldığında JSONC yorumları korunur. `-c` hâlâ yorumsuz sıkıştırılmış JSON yazar.
+
+## Yerinde düzenleme
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` her dosyayı geçici bir dosya üzerinden yazar ve ardından özgün dosyanın yerine koyar. Süzgeç başarısız olursa özgün dosya değişmez. `-i` ile varsayılan çıktı biçimi dosya biçimini izler; böylece `.json` dosyası JSON, `.toml` dosyası TOML olarak kalır.
 
 ## Süzgeçler
 

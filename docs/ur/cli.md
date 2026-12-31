@@ -54,6 +54,7 @@
 | `--yaml-output` | وہی جیسا `--output-format yaml`. |
 | `--csv-output` | وہی جیسا `--output-format csv`. |
 | `--csv-no-header` | CSV کو آبجیکٹ کی بجائے صف سمجھیں۔ |
+| `-i`, `--in-place` | ان پٹ فائلیں دوبارہ لکھتا ہے۔ اسی فارمیٹ کا JSONC/TOML/YAML آؤٹ پٹ تبصرے رکھتا ہے۔ |
 
 ## ماحول
 

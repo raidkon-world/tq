@@ -54,6 +54,7 @@ Hoja zilizo na majina zinapatikana pia kama `$ARGS.named`. Hoja za nafasi ni `$A
 | `--yaml-output` | Sawa na `--output-format yaml`. |
 | `--csv-output` | Sawa na `--output-format csv`. |
 | `--csv-no-header` | Chukulia CSV kama safu badala ya vitu. |
+| `-i`, `--in-place` | Huandika upya faili za ingizo. Pato la JSONC/TOML/YAML la umbizo lile lile linahifadhi maoni. |
 
 ## Mazingira
 

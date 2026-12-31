@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 Penguraian JSON memakai pengurai jq, termasuk ekstensi jq seperti `NaN` dan `Infinity` (keduanya menjadi `null` setelah dikonversi ke bilangan IEEE, sama seperti jq).
 
+Masukan JSON juga dapat berisi komentar JSONC (`//` dan `/* */`). String seperti `"http://example.com"` tidak diubah. Jika keluaran JSON mempertahankan dokumen asli, komentar itu disimpan:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML dan CSV
 
 Jika nama berkas berakhiran `.toml`, `.yaml`, `.yml`, atau `.csv`, `tq` memilih format itu secara otomatis:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - Dokumen YAML dikonversi ke model data jq. Beberapa dokumen YAML menjadi beberapa masukan jq.
 - Tabel TOML menjadi objek. Tanggal-waktu TOML menjadi string RFC 3339.
-- Urutan kunci objek dari TOML/YAML tidak dijamin setelah konversi.
+- Jika keluaran tetap dalam format TOML atau YAML yang sama, `tq` menulis ulang dokumen asli dan mempertahankan komentar.
 
 ## Format keluaran
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - Keluaran TOML mensyaratkan setiap hasil berupa objek.
 - Keluaran CSV mensyaratkan setiap hasil berupa larik. Larik objek menulis baris tajuk kecuali `--csv-no-header` diatur.
+- Keluaran TOML dan YAML dengan format yang sama mempertahankan komentar dari dokumen masukan.
+- Komentar JSONC dipertahankan saat JSON ditulis ulang sebagai JSON. `-c` tetap menulis JSON ringkas tanpa komentar.
+
+## Penyuntingan di tempat
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` menulis setiap berkas melalui berkas sementara lalu mengganti yang asli. Jika filter gagal, berkas asli tidak berubah. Dengan `-i`, format keluaran bawaan mengikuti format berkas, sehingga berkas `.json` tetap JSON dan berkas `.toml` tetap TOML.
 
 ## Filter
 

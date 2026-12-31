@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI の入口
 internal/cli/           フラグ解析と実行
-internal/format/        TOML、YAML、CSV の変換
+internal/format/        JSON、TOML、YAML、CSV の変換
 internal/libjq/         libjq への CGO ブリッジ
 third_party/            同梱の jq 1.8.1 ソース
 docs/<lang>/            言語別ドキュメント

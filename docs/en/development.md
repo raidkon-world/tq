@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI entry point
 internal/cli/           Flag parsing and runtime
-internal/format/        TOML, YAML, and CSV conversion
+internal/format/        JSON, TOML, YAML, and CSV conversion
 internal/libjq/         CGO bridge to libjq
 third_party/            Vendored jq 1.8.1 sources
 docs/<lang>/            Documentation by language

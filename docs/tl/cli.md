@@ -54,6 +54,7 @@ Available din ang named argument bilang `$ARGS.named`. Ang positional argument a
 | `--yaml-output` | Pareho ng `--output-format yaml`. |
 | `--csv-output` | Pareho ng `--output-format csv`. |
 | `--csv-no-header` | Ituring ang CSV bilang array sa halip na object. |
+| `-i`, `--in-place` | Isinusulat muli ang mga input file. Pinapanatili ng same-format na JSONC/TOML/YAML output ang mga komento. |
 
 ## Kapaligiran
 

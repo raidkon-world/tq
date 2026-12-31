@@ -54,6 +54,7 @@
 | `--yaml-output` | እንደ `--output-format yaml`. |
 | `--csv-output` | እንደ `--output-format csv`. |
 | `--csv-no-header` | CSVን ከነገሮች ይልቅ እንደ ድርድሮች ይቁጠሩ። |
+| `-i`, `--in-place` | የግቤት ፋይሎችን እንደገና ይጽፋል። ተመሳሳይ ቅርጸት ያለው የJSONC/TOML/YAML ውጤት አስተያየቶችን ይጠብቃል። |
 
 ## አካባቢ
 

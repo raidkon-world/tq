@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI நுழைவுப் புள்ளி
 internal/cli/           கொடி பாகுபடுத்தல் மற்றும் இயக்கம்
-internal/format/        TOML, YAML மற்றும் CSV மாற்றம்
+internal/format/        JSON, TOML, YAML மற்றும் CSV மாற்றம்
 internal/libjq/         libjqக்கான CGO பாலம்
 third_party/            உள்ளடக்கப்பட்ட jq 1.8.1 மூலங்கள்
 docs/<lang>/            மொழி வாரியான ஆவணங்கள்

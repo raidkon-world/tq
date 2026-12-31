@@ -54,6 +54,7 @@ Muhawarar da aka sanya suna kuma suna samuwa a matsayin `$ARGS.named`. Muhawarar
 | `--yaml-output` | Daidai da `--output-format yaml`. |
 | `--csv-output` | Daidai da `--output-format csv`. |
 | `--csv-no-header` | Ɗauki CSV a matsayin jeraye maimakon abubuwa. |
+| `-i`, `--in-place` | Yana sake rubuta fayilolin shigarwa. Fitarwar JSONC/TOML/YAML mai iri ɗaya tana riƙe sharhi. |
 
 ## Yanayi
 

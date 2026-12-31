@@ -54,6 +54,7 @@ Les arguments nommés sont aussi disponibles via `$ARGS.named`. Les arguments po
 | `--yaml-output` | Identique à `--output-format yaml`. |
 | `--csv-output` | Identique à `--output-format csv`. |
 | `--csv-no-header` | Traiter le CSV comme des tableaux plutôt que des objets. |
+| `-i`, `--in-place` | Réécrit les fichiers d’entrée. Une sortie JSONC/TOML/YAML de même format conserve les commentaires. |
 
 ## Environnement
 

@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI 진입점
 internal/cli/           플래그 구문 분석과 런타임
-internal/format/        TOML, YAML, CSV 변환
+internal/format/        JSON, TOML, YAML, CSV 변환
 internal/libjq/         libjq로의 CGO 브리지
 third_party/            포함된 jq 1.8.1 소스
 docs/<lang>/            언어별 문서

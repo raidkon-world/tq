@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI 入口
 internal/cli/           選項解析同執行
-internal/format/        TOML、YAML 同 CSV 轉換
+internal/format/        JSON、TOML、YAML 同 CSV 轉換
 internal/libjq/         去 libjq 嘅 CGO 橋接
 third_party/            內建嘅 jq 1.8.1 原始碼
 docs/<lang>/            按語言劃分嘅文件

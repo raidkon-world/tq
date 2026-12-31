@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI প্রবেশবিন্দু
 internal/cli/           ফ্ল্যাগ পার্সিং ও রানটাইম
-internal/format/        TOML, YAML ও CSV রূপান্তর
+internal/format/        JSON, TOML, YAML ও CSV রূপান্তর
 internal/libjq/         libjq-এ CGO সেতু
 third_party/            অন্তর্ভুক্ত jq 1.8.1 সোর্স
 docs/<lang>/            ভাষা অনুযায়ী নথি

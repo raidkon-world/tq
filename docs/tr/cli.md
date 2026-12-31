@@ -54,6 +54,7 @@ Adlandırılmış bağımsız değişkenler `$ARGS.named` olarak da kullanılabi
 | `--yaml-output` | Şununla aynı `--output-format yaml`. |
 | `--csv-output` | Şununla aynı `--output-format csv`. |
 | `--csv-no-header` | CSV’yi nesne yerine dizi olarak ele al. |
+| `-i`, `--in-place` | Girdi dosyalarını yeniden yazar. Aynı biçimdeki JSONC/TOML/YAML çıktısı yorumları korur. |
 
 ## Ortam
 

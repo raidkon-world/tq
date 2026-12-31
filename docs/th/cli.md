@@ -54,6 +54,7 @@
 | `--yaml-output` | เหมือนกับ `--output-format yaml`. |
 | `--csv-output` | เหมือนกับ `--output-format csv`. |
 | `--csv-no-header` | ถือ CSV เป็นอาร์เรย์แทนออบเจ็กต์ |
+| `-i`, `--in-place` | เขียนไฟล์อินพุตใหม่ เอาต์พุต JSONC/TOML/YAML รูปแบบเดียวกันคงความคิดเห็นไว้ |
 
 ## สภาพแวดล้อม
 

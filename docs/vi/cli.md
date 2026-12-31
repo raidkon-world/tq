@@ -54,6 +54,7 @@
 | `--yaml-output` | Giống `--output-format yaml`. |
 | `--csv-output` | Giống `--output-format csv`. |
 | `--csv-no-header` | Coi CSV là mảng thay vì đối tượng. |
+| `-i`, `--in-place` | Viết lại các tệp đầu vào. Đầu ra JSONC/TOML/YAML cùng định dạng giữ chú thích. |
 
 ## Môi trường
 

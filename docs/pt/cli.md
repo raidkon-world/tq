@@ -54,6 +54,7 @@ Argumentos nomeados também estão disponíveis como `$ARGS.named`. Os posiciona
 | `--yaml-output` | Igual a `--output-format yaml`. |
 | `--csv-output` | Igual a `--output-format csv`. |
 | `--csv-no-header` | Tratar CSV como arranjos em vez de objetos. |
+| `-i`, `--in-place` | Reescreve os arquivos de entrada. A saída JSONC/TOML/YAML no mesmo formato mantém os comentários. |
 
 ## Ambiente
 

@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 የCLI መግቢያ ነጥብ
 internal/cli/           የባንዲራ ትንተና እና አሂድ ጊዜ
-internal/format/        የTOML፣ YAML እና CSV መቀየር
+internal/format/        የJSON፣ TOML፣ YAML እና CSV መቀየር
 internal/libjq/         ወደ libjq የCGO ድልድይ
 third_party/            የተካተቱ የjq 1.8.1 ምንጮች
 docs/<lang>/            በቋንቋ ሰነዶች

@@ -54,6 +54,7 @@
 | `--yaml-output` | একই `--output-format yaml`. |
 | `--csv-output` | একই `--output-format csv`. |
 | `--csv-no-header` | CSV কে অবজেক্টের বদলে অ্যারে হিসেবে ধরুন। |
+| `-i`, `--in-place` | ইনপুট ফাইল পুনর্লিখন করে। একই ফরম্যাটের JSONC/TOML/YAML আউটপুট মন্তব্য রাখে। |
 
 ## পরিবেশ
 

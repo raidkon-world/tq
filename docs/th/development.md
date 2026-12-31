@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 จุดเข้า CLI
 internal/cli/           การแยกแฟล็กและขณะทำงาน
-internal/format/        การแปลง TOML YAML และ CSV
+internal/format/        การแปลง JSON TOML YAML และ CSV
 internal/libjq/         สะพาน CGO ไปยัง libjq
 third_party/            ซอร์ส jq 1.8.1 ที่รวมมา
 docs/<lang>/            เอกสารตามภาษา

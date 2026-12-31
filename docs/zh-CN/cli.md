@@ -54,6 +54,7 @@
 | `--yaml-output` | 等同于 `--output-format yaml`. |
 | `--csv-output` | 等同于 `--output-format csv`. |
 | `--csv-no-header` | 将 CSV 视为数组而不是对象。 |
+| `-i`, `--in-place` | 重写输入文件。相同格式的 JSONC/TOML/YAML 输出会保留注释。 |
 
 ## 环境
 

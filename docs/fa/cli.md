@@ -54,6 +54,7 @@
 | `--yaml-output` | همانند `--output-format yaml`. |
 | `--csv-output` | همانند `--output-format csv`. |
 | `--csv-no-header` | CSV را به‌جای شیء به‌صورت آرایه در نظر بگیر. |
+| `-i`, `--in-place` | پرونده‌های ورودی را بازنویسی می‌کند. خروجی JSONC/TOML/YAML با همان قالب نظرها را نگه می‌دارد. |
 
 ## محیط
 

@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI داخلہ نقطہ
 internal/cli/           جھنڈوں کا تجزیہ اور رن ٹائم
-internal/format/        TOML، YAML اور CSV تبدیلی
+internal/format/        JSON، TOML، YAML اور CSV تبدیلی
 internal/libjq/         libjq کے لیے CGO پل
 third_party/            شامل jq 1.8.1 ماخذ
 docs/<lang>/            زبان کے مطابق دستاویزات

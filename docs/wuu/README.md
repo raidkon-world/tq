@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - 默认输入是 JSON，搭 `jq` 一样。
 - 以 `.toml`、`.yaml`、`.yml` 或者 `.csv` 结尾个文件会自动识别。
 - 默认输出是 JSON。YAML、TOML 搭 CSV 输出好通过选项用。
+- JSON 输入接受 JSONC 注释（`//` 搭 `/* */`）。同样格式个 JSONC/TOML/YAML 输出会保留注释。`-i` 会就地编辑文件。
 - 过滤器语言是 jq。语言本身请看 [jq 手册](https://jqlang.org/manual/)。
 
 ## 快速示例

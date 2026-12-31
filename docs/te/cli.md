@@ -54,6 +54,7 @@
 | `--yaml-output` | ఇదే `--output-format yaml`. |
 | `--csv-output` | ఇదే `--output-format csv`. |
 | `--csv-no-header` | CSVను ఆబ్జెక్ట్‌ల బదులు అర్రేలుగా పరిగణించండి. |
+| `-i`, `--in-place` | ఇన్‌పుట్ ఫైళ్లను తిరిగి రాస్తుంది. అదే ఫార్మాట్ JSONC/TOML/YAML అవుట్‌పుట్ వ్యాఖ్యలను ఉంచుతుంది. |
 
 ## పర్యావరణం
 

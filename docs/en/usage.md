@@ -91,7 +91,7 @@ tq --in-place '.nested.host = "example"' config.yaml
 tq -i '.port = 9090' config.json
 ```
 
-`-i` / `--in-place` writes each file through a temporary file and then replaces the original. If the filter fails, the original file stays unchanged. With `-i`, the default output format follows the file format, so a `.toml` file stays TOML.
+`-i` / `--in-place` writes each file through a temporary file and then replaces the original. If the filter fails, the original file stays unchanged. With `-i`, the default output format follows the file format, so a `.json` file stays JSON and a `.toml` file stays TOML.
 
 ## Filters
 

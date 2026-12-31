@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 CLI प्रवेश बिंदु
 internal/cli/           फ़्लैग पार्सिंग और रनटाइम
-internal/format/        TOML, YAML और CSV रूपांतरण
+internal/format/        JSON, TOML, YAML और CSV रूपांतरण
 internal/libjq/         libjq के लिए CGO सेतु
 third_party/            शामिल jq 1.8.1 स्रोत
 docs/<lang>/            भाषा के अनुसार दस्तावेज़

@@ -54,6 +54,7 @@
 | `--yaml-output` | 次と同じ `--output-format yaml`. |
 | `--csv-output` | 次と同じ `--output-format csv`. |
 | `--csv-no-header` | CSV をオブジェクトではなく配列として扱う。 |
+| `-i`, `--in-place` | 入力ファイルを書き換えます。同じ形式の JSONC/TOML/YAML 出力はコメントを保持します。 |
 
 ## 環境
 

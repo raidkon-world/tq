@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - Ingizo chaguomsingi ni JSON, kama `jq`.
 - Faili zinazoishia kwa `.toml`, `.yaml`, `.yml`, au `.csv` hutambuliwa kiotomatiki.
 - Pato chaguomsingi ni JSON. Pato la YAML, TOML, na CSV linapatikana kupitia bendera.
+- Ingizo la JSON linakubali maoni ya JSONC (`//` na `/* */`). Pato la JSONC/TOML/YAML la umbizo lile lile linahifadhi maoni. `-i` huhariri faili papo hapo.
 - Lugha ya vichujio ni jq. Tazama [mwongozo wa jq](https://jqlang.org/manual/) kwa lugha yenyewe.
 
 ## Mifano ya haraka

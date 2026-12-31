@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 Pasukan ng CLI
 internal/cli/           Pag-parse ng flag at runtime
-internal/format/        Conversion ng TOML, YAML, at CSV
+internal/format/        Conversion ng JSON, TOML, YAML, at CSV
 internal/libjq/         CGO bridge papunta sa libjq
 third_party/            Kasamang source ng jq 1.8.1
 docs/<lang>/            Dokumentasyon ayon sa wika

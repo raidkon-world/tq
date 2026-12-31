@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 JSON 구문 분석은 jq 파서를 사용하며 `NaN`, `Infinity` 같은 jq 확장을 포함합니다(IEEE 숫자로 변환된 뒤 둘 다 `null`이 되며 jq와 같습니다).
 
+JSON 입력에는 JSONC 주석(`//` 및 `/* */`)도 포함될 수 있습니다. `"http://example.com"` 같은 문자열은 바뀌지 않습니다. JSON 출력이 원본 문서를 유지하면 해당 주석이 보존됩니다:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML 및 CSV
 
 파일 이름이 `.toml`, `.yaml`, `.yml`, `.csv`로 끝나면 `tq`가 해당 형식을 자동으로 선택합니다:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - YAML 문서는 jq 데이터 모델로 변환됩니다. 여러 YAML 문서는 여러 jq 입력이 됩니다.
 - TOML 테이블은 객체가 됩니다. TOML 날짜-시간은 RFC 3339 문자열이 됩니다.
-- 변환 후 TOML/YAML 객체 키 순서는 보장되지 않습니다.
+- 출력이 같은 TOML 또는 YAML 형식으로 유지되면 `tq`는 원본 문서를 다시 쓰고 주석을 유지합니다.
 
 ## 출력 형식
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - TOML 출력은 각 결과가 객체여야 합니다.
 - CSV 출력은 각 결과가 배열이어야 합니다. 객체 배열은 `--csv-no-header`가 없으면 헤더 행을 씁니다.
+- 같은 형식의 TOML 및 YAML 출력은 입력 문서의 주석을 유지합니다.
+- JSON을 JSON으로 다시 쓸 때 JSONC 주석이 유지됩니다. `-c`는 여전히 주석 없는 압축 JSON을 씁니다.
+
+## 제자리 편집
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place`는 각 파일을 임시 파일을 통해 쓴 다음 원본을 바꿉니다. 필터가 실패하면 원본 파일은 변경되지 않습니다. `-i`를 쓰면 기본 출력 형식이 파일 형식을 따르므로 `.json` 파일은 JSON으로, `.toml` 파일은 TOML으로 유지됩니다.
 
 ## 필터
 

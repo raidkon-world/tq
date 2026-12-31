@@ -54,6 +54,7 @@
 | `--yaml-output` | समान `--output-format yaml`. |
 | `--csv-output` | समान `--output-format csv`. |
 | `--csv-no-header` | CSV को ऑब्जेक्ट के बजाय सरणी मानें। |
+| `-i`, `--in-place` | इनपुट फ़ाइलें फिर से लिखता है। समान प्रारूप वाला JSONC/TOML/YAML आउटपुट टिप्पणियाँ रखता है। |
 
 ## पर्यावरण
 

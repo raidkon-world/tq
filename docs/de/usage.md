@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 Die JSON-Analyse verwendet den jq-Parser, einschließlich jq-Erweiterungen wie `NaN` und `Infinity` (beide werden nach der Umwandlung in IEEE-Zahlen zu `null`, wie bei jq).
 
+JSON-Eingabe darf auch JSONC-Kommentare (`//` und `/* */`) enthalten. Zeichenketten wie `"http://example.com"` bleiben unverändert. Wenn die JSON-Ausgabe das Originaldokument behält, bleiben diese Kommentare erhalten:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML und CSV
 
 Wenn ein Dateiname auf `.toml`, `.yaml`, `.yml` oder `.csv` endet, wählt `tq` dieses Format automatisch:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - YAML-Dokumente werden in das jq-Datenmodell umgewandelt. Mehrere YAML-Dokumente werden zu mehreren jq-Eingaben.
 - TOML-Tabellen werden zu Objekten. TOML-Datumswerte werden zu RFC-3339-Zeichenketten.
-- Die Reihenfolge der Objektschlüssel aus TOML/YAML ist nach der Umwandlung nicht garantiert.
+- Wenn die Ausgabe im gleichen TOML- oder YAML-Format bleibt, schreibt `tq` das Originaldokument neu und behält Kommentare.
 
 ## Ausgabeformate
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - TOML-Ausgabe erfordert, dass jedes Ergebnis ein Objekt ist.
 - CSV-Ausgabe erfordert, dass jedes Ergebnis ein Array ist. Arrays von Objekten schreiben eine Kopfzeile, sofern `--csv-no-header` nicht gesetzt ist.
+- Gleichformatige TOML- und YAML-Ausgabe behält Kommentare aus dem Eingabedokument.
+- JSONC-Kommentare bleiben erhalten, wenn JSON als JSON neu geschrieben wird. `-c` schreibt weiterhin kompaktes JSON ohne Kommentare.
+
+## Bearbeitung an Ort und Stelle
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` schreibt jede Datei über eine temporäre Datei und ersetzt dann das Original. Schlägt der Filter fehl, bleibt die Originaldatei unverändert. Mit `-i` folgt das Standardausgabeformat dem Dateiformat, sodass eine `.json`-Datei JSON bleibt und eine `.toml`-Datei TOML bleibt.
 
 ## Filter
 

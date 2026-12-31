@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - Die Standardeingabe ist JSON, wie bei `jq`.
 - Dateien mit den Endungen `.toml`, `.yaml`, `.yml` oder `.csv` werden automatisch erkannt.
 - Die Standardausgabe ist JSON. YAML-, TOML- und CSV-Ausgabe sind über Optionen verfügbar.
+- JSON-Eingabe akzeptiert JSONC-Kommentare (`//` und `/* */`). Gleichformatige JSONC/TOML/YAML-Ausgabe behält Kommentare. `-i` bearbeitet Dateien an Ort und Stelle.
 - Die Filtersprache ist jq. Die Sprache selbst steht im [jq-Handbuch](https://jqlang.org/manual/).
 
 ## Kurze Beispiele

@@ -54,6 +54,7 @@ Benannte Argumente sind auch als `$ARGS.named` verfügbar. Positionsargumente si
 | `--yaml-output` | Gleich wie `--output-format yaml`. |
 | `--csv-output` | Gleich wie `--output-format csv`. |
 | `--csv-no-header` | CSV als Arrays statt als Objekte behandeln. |
+| `-i`, `--in-place` | Schreibt die Eingabedateien neu. Gleichformatige JSONC/TOML/YAML-Ausgabe behält Kommentare. |
 
 ## Umgebung
 

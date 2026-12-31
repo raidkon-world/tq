@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - Shigarwar tsoho ita ce JSON, kamar `jq`.
 - Fayilolin da suka ƙare da `.toml`, `.yaml`, `.yml`, ko `.csv` ana gano su ta atomatik.
 - Fitarwar tsoho ita ce JSON. Fitarwar YAML, TOML, da CSV tana samuwa ta tutoci.
+- Shigarwar JSON tana karɓar sharhin JSONC (`//` da `/* */`). Fitarwar JSONC/TOML/YAML mai iri ɗaya tana riƙe sharhi. `-i` yana gyara fayiloli a wurinsu.
 - Harshen tacewa shine jq. Duba [littafin jq](https://jqlang.org/manual/) don harshen kansa.
 
 ## Misalai masu sauri

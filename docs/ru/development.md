@@ -5,7 +5,7 @@
 ```text
 cmd/tq/                 Точка входа CLI
 internal/cli/           Разбор флагов и выполнение
-internal/format/        Преобразование TOML, YAML и CSV
+internal/format/        Преобразование JSON, TOML, YAML и CSV
 internal/libjq/         Мост CGO к libjq
 third_party/            Вложенные исходники jq 1.8.1
 docs/<lang>/            Документация по языкам

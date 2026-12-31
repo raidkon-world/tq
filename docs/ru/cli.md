@@ -54,6 +54,7 @@
 | `--yaml-output` | То же, что `--output-format yaml`. |
 | `--csv-output` | То же, что `--output-format csv`. |
 | `--csv-no-header` | Читать CSV как массивы, а не как объекты. |
+| `-i`, `--in-place` | Перезаписывает входные файлы. Вывод JSONC/TOML/YAML в том же формате сохраняет комментарии. |
 
 ## Окружение
 

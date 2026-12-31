@@ -54,6 +54,7 @@
 | `--yaml-output` | 等同於 `--output-format yaml`. |
 | `--csv-output` | 等同於 `--output-format csv`. |
 | `--csv-no-header` | 將 CSV 當陣列而唔係物件。 |
+| `-i`, `--in-place` | 重寫輸入檔案。相同格式嘅 JSONC/TOML/YAML 輸出會保留註解。 |
 
 ## 環境
 

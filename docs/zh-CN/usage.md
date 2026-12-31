@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 JSON 解析使用 jq 解析器，包括 `NaN` 和 `Infinity` 等 jq 扩展（转换为 IEEE 数字后二者都变为 `null`，与 jq 一致）。
 
+JSON 输入也可以包含 JSONC 注释（`//` 和 `/* */`）。诸如 `"http://example.com"` 的字符串保持不变。当 JSON 输出保留原始文档时，这些注释会被保留：
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML 和 CSV
 
 当文件名以 `.toml`、`.yaml`、`.yml` 或 `.csv` 结尾时，`tq` 会自动选择该格式：
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - YAML 文档会转换为 jq 数据模型。多个 YAML 文档会成为多个 jq 输入。
 - TOML 表会成为对象。TOML 日期时间会成为 RFC 3339 字符串。
-- 转换后不保证 TOML/YAML 对象键的顺序。
+- 当输出仍为相同的 TOML 或 YAML 格式时，`tq` 会重写原始文档并保留注释。
 
 ## 输出格式
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - TOML 输出要求每个结果都是对象。
 - CSV 输出要求每个结果都是数组。对象数组会写入表头行，除非设置了 `--csv-no-header`。
+- 相同格式的 TOML 和 YAML 输出会保留输入文档中的注释。
+- 将 JSON 重写为 JSON 时会保留 JSONC 注释。`-c` 仍会写出不含注释的紧凑 JSON。
+
+## 就地编辑
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` 先通过临时文件写入每个文件，然后替换原文件。如果过滤器失败，原文件保持不变。使用 `-i` 时，默认输出格式跟随文件格式，因此 `.json` 文件仍为 JSON，`.toml` 文件仍为 TOML。
 
 ## 过滤器
 

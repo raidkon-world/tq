@@ -26,6 +26,7 @@ echo '{"foo": 0}' | tq .
 - Default input na JSON, like `jq`.
 - Files wey end with `.toml`, `.yaml`, `.yml`, or `.csv` dey detect automatically.
 - Default output na JSON. YAML, TOML, and CSV output dey available through flags.
+- JSON input dey accept JSONC comments (`//` and `/* */`). Same-format JSONC/TOML/YAML output dey keep comments. `-i` dey edit files for place.
 - The filter language na jq. See the [jq manual](https://jqlang.org/manual/) for the language itself.
 
 ## Quick examples

@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 Gumagamit ang JSON parsing ng jq parser, kasama ang mga extension ng jq gaya ng `NaN` at `Infinity` (parehong nagiging `null` pagkatapos i-convert sa IEEE numbers, tulad ng jq).
 
+Maaari ring maglaman ang JSON input ng mga komento ng JSONC (`//` at `/* */`). Hindi nagbabago ang mga string gaya ng `"http://example.com"`. Kapag pinanatili ng JSON output ang orihinal na dokumento, nananatili ang mga komentong iyon:
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML at CSV
 
 Kapag nagtatapos ang pangalan ng file sa `.toml`, `.yaml`, `.yml`, o `.csv`, awtomatikong pinipili ng `tq` ang format na iyon:
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - Kino-convert ang mga dokumento ng YAML sa data model ng jq. Ang maraming dokumento ng YAML ay nagiging maraming input ng jq.
 - Nagiging object ang mga table ng TOML. Nagiging RFC 3339 string ang mga petsa-oras ng TOML.
-- Hindi garantisado ang pagkakasunod ng mga key ng object mula sa TOML/YAML pagkatapos ng conversion.
+- Kapag nanatili ang output sa parehong format na TOML o YAML, isinusulat muli ng `tq` ang orihinal na dokumento at pinapanatili ang mga komento.
 
 ## Mga format ng output
 
@@ -74,7 +80,18 @@ tq --output-format yaml . data.json
 
 - Kailangan ng TOML output na ang bawat resulta ay object.
 - Kailangan ng CSV output na ang bawat resulta ay array. Ang mga array ng object ay nagsusulat ng header row maliban kung naka-set ang `--csv-no-header`.
+- Pinapanatili ng same-format na TOML at YAML output ang mga komento mula sa input na dokumento.
+- Nananatili ang mga komento ng JSONC kapag muling isinulat ang JSON bilang JSON. Sumusulat pa rin ang `-c` ng compact na JSON nang walang komento.
 
+## Pag-edit sa lugar
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+Isinusulat ng `-i` / `--in-place` ang bawat file sa pamamagitan ng pansamantalang file at pagkatapos ay pinapalitan ang orihinal. Kung mabigo ang filter, hindi nagbabago ang orihinal na file. Sa `-i`, sinusundan ng default na output format ang format ng file, kaya nananatiling JSON ang `.json` file at nananatiling TOML ang `.toml` file.
 ## Mga filter
 
 Ang filter ay isang programang jq. Mga karaniwang pattern:

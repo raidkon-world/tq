@@ -24,6 +24,12 @@ printf '1\n2\n3\n' | tq -c -s .
 
 JSON 解析用 jq 解析器，包括 `NaN` 搭 `Infinity` 箇种 jq 扩展（转换成 IEEE 数字之后两家头侪变成 `null`，搭 jq 一致）。
 
+JSON 输入也可以有 JSONC 注释（`//` 搭 `/* */`）。像 `"http://example.com"` 箇种字符串勿会变。当 JSON 输出保留原文件个辰光，箇星注释会留牢：
+
+```bash
+printf '// keep\n{"port":8080}\n' | tq '.port = 9090'
+```
+
 ## TOML, YAML 搭 CSV
 
 当文件名以 `.toml`、`.yaml`、`.yml` 或者 `.csv` 结尾个辰光，`tq` 会自动拣箇只格式：
@@ -59,7 +65,7 @@ printf 'name,age\nAda,36\n' | tq --csv-input -c .
 
 - YAML 文档会转换成 jq 数据模型。多份 YAML 文档会变成多个 jq 输入。
 - TOML 表会变成对象。TOML 日期时间会变成 RFC 3339 字符串。
-- 转换之后勿保证 TOML/YAML 对象键个顺序。
+- 输出仍旧是同样个 TOML 或者 YAML 格式个辰光，`tq` 会重写原文件并且保留注释。
 
 ## 输出格式
 
@@ -74,6 +80,18 @@ tq --output-format yaml . data.json
 
 - TOML 输出要求每个结果侪是对象。
 - CSV 输出要求每个结果侪是数组。对象数组会写表头行，除非设仔 `--csv-no-header`。
+- 同样格式个 TOML 搭 YAML 输出会保留输入文件里向个注释。
+- JSON 重新写成 JSON 个辰光会保留 JSONC 注释。`-c` 仍旧写呒没注释个紧凑 JSON。
+
+## 就地编辑
+
+```bash
+tq -i '.port = 9090' config.toml
+tq --in-place '.nested.host = "example"' config.yaml
+tq -i '.port = 9090' config.json
+```
+
+`-i` / `--in-place` 先通过临时文件写每个文件，然后再替换原文件。过滤器失败个辰光，原文件勿会变。用 `-i` 个辰光，默认输出格式跟着文件格式，所以 `.json` 文件仍旧是 JSON，`.toml` 文件仍旧是 TOML。
 
 ## 过滤器
 

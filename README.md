@@ -12,8 +12,11 @@ Full index: [docs/README.md](docs/README.md)
 
 - jq 1.8.1 language and CLI compatibility
 - JSON input and output by default
+- JSONC comments (`//` and `/* */`) on JSON input
 - TOML, YAML, and CSV input, including automatic detection from file extensions
 - Optional TOML, YAML, and CSV output
+- Same-format JSONC, TOML, and YAML rewrite keeps comments
+- `-i` / `--in-place` edits files
 - Prebuilt binaries for Linux, macOS, and Windows on amd64 and arm64
 - MIT license
 
@@ -101,7 +104,7 @@ More examples: [docs/en/usage.md](docs/en/usage.md)
 
 ## jq compatibility
 
-`tq` supports jq 1.8.1 filters and the usual flags, including `-n`, `-R`, `-s`, `-c`, `-r`, `-j`, `-a`, `-S`, `-C`, `-M`, `-e`, `-f`, `-L`, `--arg`, `--argjson`, `--slurpfile`, `--rawfile`, `--args`, `--jsonargs`, `--stream`, `--seq`, `--indent`, `--tab`, and `--run-tests`. The full list is in `tq --help` and [docs/en/cli.md](docs/en/cli.md).
+`tq` supports jq 1.8.1 filters and the usual flags, including `-n`, `-R`, `-s`, `-c`, `-r`, `-j`, `-a`, `-S`, `-C`, `-M`, `-e`, `-i`, `-f`, `-L`, `--arg`, `--argjson`, `--slurpfile`, `--rawfile`, `--args`, `--jsonargs`, `--stream`, `--seq`, `--indent`, `--tab`, and `--run-tests`. The full list is in `tq --help` and [docs/en/cli.md](docs/en/cli.md).
 
 Exit codes match jq:
 

@@ -54,6 +54,7 @@
 | `--yaml-output` | مثل `--output-format yaml`. |
 | `--csv-output` | مثل `--output-format csv`. |
 | `--csv-no-header` | عامل CSV كمصفوفات بدل الكائنات. |
+| `-i`, `--in-place` | إعادة كتابة ملفات الدخل. خرج JSONC/TOML/YAML بنفس الصيغة بيحافظ على التعليقات. |
 
 ## البيئة
 
