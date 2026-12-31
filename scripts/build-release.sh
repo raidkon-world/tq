@@ -24,7 +24,11 @@ if [[ "$GOOS" == "windows" ]] && command -v cygpath >/dev/null 2>&1; then
   cgo_prefix="$(cygpath -w "$PREFIX")"
 fi
 export CGO_CFLAGS="-I${cgo_prefix}/include"
-export CGO_LDFLAGS="${cgo_prefix}/lib/libjq.a ${cgo_prefix}/lib/libonig.a -lm"
+winlibs=""
+if [[ "$GOOS" == "windows" ]]; then
+  winlibs="-lshlwapi"
+fi
+export CGO_LDFLAGS="${cgo_prefix}/lib/libjq.a ${cgo_prefix}/lib/libonig.a -lm ${winlibs}"
 
 make -C "$ROOT" libjq PREFIX="$PREFIX"
 

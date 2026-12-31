@@ -3,6 +3,7 @@ package libjq
 /*
 #cgo CFLAGS: -I${SRCDIR}
 #cgo LDFLAGS: -lm
+#cgo windows LDFLAGS: -lshlwapi
 #include <stdlib.h>
 #include "bridge.h"
 */
