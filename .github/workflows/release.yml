@@ -131,6 +131,12 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
 
+      - name: Locate Go
+        if: runner.os == 'Windows'
+        id: gowin
+        shell: bash
+        run: echo "goroot=$(go env GOROOT)" >> "$GITHUB_OUTPUT"
+
       - name: Install Unix build tools
         if: runner.os != 'Windows'
         run: |
@@ -160,8 +166,9 @@ jobs:
         env:
           GOOS: windows
           GOARCH: ${{ matrix.goarch }}
+          GOROOT_WIN: ${{ steps.gowin.outputs.goroot }}
         run: |
-          export PATH="$(cygpath -u "${GOROOT}")/bin:${PATH}"
+          export PATH="$(cygpath -u "${GOROOT_WIN}")/bin:${PATH}"
           command -v go
           go version
           bash scripts/build-release.sh
