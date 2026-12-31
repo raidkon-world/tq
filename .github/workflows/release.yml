@@ -119,6 +119,7 @@ jobs:
           ref: ${{ github.sha }}
 
       - name: Setup Go
+        if: runner.os != 'Linux'
         uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -130,13 +131,6 @@ jobs:
         shell: bash
         run: echo "goroot=$(go env GOROOT)" >> "$GITHUB_OUTPUT"
 
-      - name: Install Unix build tools
-        if: runner.os != 'Windows'
-        run: |
-          if [ "${{ runner.os }}" = "Linux" ]; then
-            sudo apt-get update && sudo apt-get install -y build-essential
-          fi
-
       - name: Setup MSYS2
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
@@ -146,8 +140,26 @@ jobs:
             ${{ matrix.goarch == 'arm64' && 'mingw-w64-clang-aarch64-gcc' || 'mingw-w64-x86_64-gcc' }}
             make tar gzip diffutils
 
-      - name: Build Unix binary
-        if: runner.os != 'Windows'
+      - name: Build Linux binary in Alpine
+        if: runner.os == 'Linux'
+        env:
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -e GOOS=linux \
+            -e GOARCH="${GOARCH}" \
+            -e CGO_ENABLED=1 \
+            -v "$PWD:/src" \
+            -w /src \
+            golang:1.27-alpine \
+            sh -c 'apk add --no-cache bash gcc musl-dev make tar gzip && bash scripts/build-release.sh'
+          sudo chown -R "$(id -u):$(id -g)" dist .deps
+          bash scripts/check-linux-static.sh "dist/tq.linux.${GOARCH}"
+          "dist/tq.linux.${GOARCH}" --version
+
+      - name: Build macOS binary
+        if: runner.os == 'macOS'
         env:
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}

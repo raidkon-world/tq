@@ -5,6 +5,7 @@
 - Linux, macOS, ko Windows
 - amd64 ko arm64
 - Ba a buƙatar Go ko mai tarawa na C don binary na fitarwa
+- Binary na Linux na fitarwa an haɗa su static kuma ba sa buƙatar glibc
 
 ## Shigar daga GitHub Releases
 

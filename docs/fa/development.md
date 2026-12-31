@@ -41,7 +41,7 @@ CI همان هدف را در هر push و pull request به `master` اجرا م
 1. نسخه را از `internal/cli/help.go` می‌خواند.
 2. اگر GitHub Release آن نسخه از قبل وجود داشته باشد، بقیه را رد می‌کند.
 3. آزمون‌ها را اجرا می‌کند.
-4. باینری‌های انتشار را برای Linux، macOS و Windows روی amd64 و arm64 می‌سازد.
+4. باینری‌های انتشار را برای Linux، macOS و Windows روی amd64 و arm64 می‌سازد. باینری‌های Linux در کانتینر Docker مربوط به Alpine ساخته و به‌صورت ایستا با musl پیوند می‌خورند، بنابراین به glibc نیاز نیست.
 5. یک GitHub Release با این موارد منتشر می‌کند:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

@@ -41,7 +41,7 @@ CI `master`కు ప్రతి push మరియు pull requestపై అద
 1. `internal/cli/help.go` నుండి వెర్షన్ చదువుతుంది.
 2. ఆ వెర్షన్‌కు GitHub Release ఇప్పటికే ఉంటే మిగిలినవి దాటవేస్తుంది.
 3. పరీక్షలు నడుపుతుంది.
-4. Linux, macOS మరియు Windows కోసం amd64 మరియు arm64 విడుదల బైనరీలను నిర్మిస్తుంది.
+4. Linux, macOS మరియు Windows కోసం amd64 మరియు arm64 విడుదల బైనరీలను నిర్మిస్తుంది. Linux బైనరీలు Alpine Docker కంటైనర్‌లో నిర్మించబడి muslతో స్టాటిక్‌గా లింక్ చేయబడతాయి, కాబట్టి glibc అవసరం లేదు.
 5. ఈ ఫైళ్లతో GitHub Release ప్రచురిస్తుంది:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

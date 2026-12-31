@@ -41,7 +41,7 @@ CI 勒每次向 `master` 推送搭发出拉取请求个辰光执行同一个目�
 1. 从 `internal/cli/help.go` 读取版本。
 2. 如果该版本个 GitHub Release 已经存在，就跳过其余步骤。
 3. 运行测试。
-4. 为 Linux、macOS 搭 Windows 个 amd64 搭 arm64 构建发布二进制。
+4. 为 Linux、macOS 搭 Windows 个 amd64 搭 arm64 构建发布二进制。 Linux 二进制勒 Alpine Docker 容器里向构建，并且同 musl 静态链接，所以勿需要 glibc。
 5. 发布包含以下文件的 GitHub Release：
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

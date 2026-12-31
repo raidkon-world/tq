@@ -5,6 +5,7 @@
 - Linux, macOS veya Windows
 - amd64 veya arm64
 - Sürüm ikilisi için Go veya C derleyicisi gerekmez
+- Linux sürüm ikilileri statik bağlanır ve glibc gerektirmez
 
 ## GitHub Releases’ten kurulum
 

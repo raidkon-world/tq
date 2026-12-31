@@ -5,6 +5,7 @@
 - Linux, macOS hoặc Windows
 - amd64 hoặc arm64
 - Không cần Go hay trình biên dịch C cho tệp nhị phân phát hành
+- Tệp nhị phân phát hành Linux được liên kết tĩnh và không cần glibc
 
 ## Cài từ GitHub Releases
 

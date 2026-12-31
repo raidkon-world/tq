@@ -41,7 +41,7 @@ Quy trình **Release** chạy trên mỗi lần push lên `master`:
 1. Đọc phiên bản từ `internal/cli/help.go`.
 2. Bỏ qua phần còn lại nếu GitHub Release cho phiên bản đó đã tồn tại.
 3. Chạy kiểm thử.
-4. Dựng tệp nhị phân phát hành cho Linux, macOS và Windows trên amd64 và arm64.
+4. Dựng tệp nhị phân phát hành cho Linux, macOS và Windows trên amd64 và arm64. Tệp nhị phân Linux được dựng trong container Docker Alpine và liên kết tĩnh với musl, nên không cần glibc.
 5. Xuất bản GitHub Release với:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

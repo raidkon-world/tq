@@ -5,6 +5,7 @@
 - Linux、macOS、または Windows
 - amd64 または arm64
 - リリースバイナリには Go も C コンパイラも不要です
+- Linux のリリースバイナリは静的リンクで、glibc は不要です
 
 ## GitHub Releases からのインストール
 

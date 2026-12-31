@@ -5,6 +5,7 @@
 - Linux أو macOS أو Windows
 - amd64 أو arm64
 - مش محتاج Go ولا مترجم C للملف التنفيذي بتاع الإصدار
+- ملفات Linux بتاعة الإصدار متربطة static ومش محتاجة glibc
 
 ## التثبيت من GitHub Releases
 

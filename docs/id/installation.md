@@ -5,6 +5,7 @@
 - Linux, macOS, atau Windows
 - amd64 atau arm64
 - Go atau kompiler C tidak diperlukan untuk biner rilis
+- Biner rilis Linux ditautkan secara statis dan tidak memerlukan glibc
 
 ## Pasang dari GitHub Releases
 

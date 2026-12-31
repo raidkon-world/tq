@@ -41,7 +41,7 @@ make cover
 1. يقرأ الإصدار من `internal/cli/help.go`.
 2. يتجاوز بقية السير إذا كان GitHub Release لهذا الإصدار موجوداً مسبقاً.
 3. يشغّل الاختبارات.
-4. يبني ملفات تنفيذية للإصدار لأنظمة Linux وmacOS وWindows على amd64 وarm64.
+4. يبني ملفات تنفيذية للإصدار لأنظمة Linux وmacOS وWindows على amd64 وarm64. تُبنى ملفات Linux في حاوية Alpine عبر Docker وتُربط ربطاً ساكناً مع musl، لذلك لا حاجة إلى glibc.
 5. ينشر GitHub Release يتضمن:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

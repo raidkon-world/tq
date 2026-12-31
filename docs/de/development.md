@@ -41,7 +41,7 @@ Der **Release**-Workflow läuft bei jedem Push nach `master`:
 1. Liest die Version aus `internal/cli/help.go`.
 2. Überspringt den Rest, wenn für diese Version bereits ein GitHub Release existiert.
 3. Führt die Tests aus.
-4. Baut Release-Binärdateien für Linux, macOS und Windows auf amd64 und arm64.
+4. Baut Release-Binärdateien für Linux, macOS und Windows auf amd64 und arm64. Linux-Binärdateien werden in einem Alpine-Docker-Container gebaut und statisch gegen musl gelinkt, daher ist kein glibc nötig.
 5. Veröffentlicht ein GitHub Release mit:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

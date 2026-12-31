@@ -41,7 +41,7 @@ CI запускает ту же цель при каждом push и pull reques
 1. Читает версию из `internal/cli/help.go`.
 2. Пропускает остальной процесс, если GitHub Release для этой версии уже существует.
 3. Запускает тесты.
-4. Собирает релизные бинарники для Linux, macOS и Windows на amd64 и arm64.
+4. Собирает релизные бинарники для Linux, macOS и Windows на amd64 и arm64. Linux-бинарники собираются в Docker-контейнере Alpine и статически линкуются с musl, поэтому glibc не нужен.
 5. Создаёт тег `v*` и публикует GitHub Release с файлами:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

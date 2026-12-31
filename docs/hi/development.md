@@ -41,7 +41,7 @@ CI `master` पर प्रत्येक push और pull request पर व�
 1. `internal/cli/help.go` से संस्करण पढ़ता है।
 2. यदि उस संस्करण का GitHub Release पहले से मौजूद है, तो बाकी चरण छोड़ देता है।
 3. परीक्षण चलाता है।
-4. Linux, macOS और Windows के amd64 और arm64 के लिए रिलीज़ बाइनरी बनाता है।
+4. Linux, macOS और Windows के amd64 और arm64 के लिए रिलीज़ बाइनरी बनाता है। Linux बाइनरी Alpine Docker कंटेनर में बनती हैं और musl के साथ स्टैटिक लिंक होती हैं, इसलिए glibc आवश्यक नहीं है।
 5. इन फ़ाइलों के साथ GitHub Release प्रकाशित करता है:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

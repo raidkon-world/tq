@@ -41,7 +41,7 @@ CI รันเป้าหมายเดียวกันทุกครั�
 1. อ่านรุ่นจาก `internal/cli/help.go`
 2. ข้ามส่วนที่เหลือหากมี GitHub Release ของรุ่นนั้นอยู่แล้ว
 3. รันการทดสอบ
-4. สร้างไบนารีรุ่นสำหรับ Linux macOS และ Windows บน amd64 และ arm64
+4. สร้างไบนารีรุ่นสำหรับ Linux macOS และ Windows บน amd64 และ arm64 ไบนารี Linux สร้างในคอนเทนเนอร์ Alpine Docker และลิงก์แบบสแตติกกับ musl จึงไม่ต้องใช้ glibc
 5. เผยแพร่ GitHub Release พร้อม:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

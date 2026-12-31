@@ -41,7 +41,7 @@ CI 在每次向 `master` 推送和发起拉取请求时运行同一目标。
 1. 从 `internal/cli/help.go` 读取版本。
 2. 如果该版本的 GitHub Release 已存在，则跳过其余步骤。
 3. 运行测试。
-4. 为 Linux、macOS 和 Windows 的 amd64 与 arm64 构建发布二进制。
+4. 为 Linux、macOS 和 Windows 的 amd64 与 arm64 构建发布二进制。 Linux 二进制在 Alpine Docker 容器中构建，并与 musl 静态链接，因此不需要 glibc。
 5. 发布包含以下文件的 GitHub Release：
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

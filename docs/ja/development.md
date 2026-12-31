@@ -41,7 +41,7 @@ CI は `master` への各 push と pull request で同じターゲットを実�
 1. `internal/cli/help.go` からバージョンを読み取ります。
 2. そのバージョンの GitHub Release が既にある場合は残りをスキップします。
 3. テストを実行します。
-4. Linux、macOS、Windows の amd64 と arm64 向けリリースバイナリをビルドします。
+4. Linux、macOS、Windows の amd64 と arm64 向けリリースバイナリをビルドします。 Linux バイナリは Alpine の Docker コンテナでビルドし、musl に静的リンクするため glibc は不要です。
 5. 次を含む GitHub Release を公開します:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

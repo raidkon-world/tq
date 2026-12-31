@@ -5,6 +5,7 @@
 - Linux, macOS oder Windows
 - amd64 oder arm64
 - Für eine Release-Binärdatei sind weder Go noch ein C-Compiler nötig
+- Linux-Release-Binärdateien sind statisch gelinkt und benötigen kein glibc
 
 ## Installation aus GitHub Releases
 

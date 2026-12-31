@@ -41,7 +41,7 @@ CI `master`-এ প্রতিটি push ও pull request-এ একই লক
 1. `internal/cli/help.go` থেকে সংস্করণ পড়ে।
 2. সেই সংস্করণের GitHub Release আগে থেকে থাকলে বাকি ধাপ এড়িয়ে যায়।
 3. পরীক্ষা চালায়।
-4. Linux, macOS ও Windows-এর amd64 ও arm64-এর জন্য রিলিজ বাইনারি বিল্ড করে।
+4. Linux, macOS ও Windows-এর amd64 ও arm64-এর জন্য রিলিজ বাইনারি বিল্ড করে। Linux বাইনারি Alpine Docker কন্টেইনারে তৈরি হয় এবং musl-এর সাথে স্ট্যাটিক লিঙ্ক হয়, তাই glibc লাগে না।
 5. এই ফাইলসহ GitHub Release প্রকাশ করে:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

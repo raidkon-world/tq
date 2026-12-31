@@ -18,6 +18,7 @@ Full index: [docs/README.md](docs/README.md)
 - Same-format JSONC, TOML, and YAML rewrite keeps comments
 - `-i` / `--in-place` edits files
 - Prebuilt binaries for Linux, macOS, and Windows on amd64 and arm64
+- Linux release binaries are statically linked and do not require glibc
 - MIT license
 
 ## Installation

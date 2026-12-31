@@ -41,7 +41,7 @@ The **Release** workflow dey run for every push to `master`:
 1. E go read the version from `internal/cli/help.go`.
 2. E go skip the rest if GitHub Release for that version don already dey.
 3. E go run tests.
-4. E go build release binaries for Linux, macOS, and Windows for amd64 and arm64.
+4. E go build release binaries for Linux, macOS, and Windows for amd64 and arm64. Linux binaries dey build for Alpine Docker container and statically linked to musl, so dem no need glibc.
 5. E go publish GitHub Release with:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

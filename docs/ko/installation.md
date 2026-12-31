@@ -5,6 +5,7 @@
 - Linux, macOS 또는 Windows
 - amd64 또는 arm64
 - 릴리스 바이너리에는 Go나 C 컴파일러가 필요하지 않습니다
+- Linux 릴리스 바이너리는 정적 링크되며 glibc가 필요하지 않습니다
 
 ## GitHub Releases에서 설치
 

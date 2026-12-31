@@ -41,7 +41,7 @@ CI በእያንዳንዱ push እና pull request ወደ `master` ተመሳሳ�
 1. ስሪቱን ከ `internal/cli/help.go` ያነባል።
 2. ለዚያ ስሪት GitHub Release አስቀድሞ ካለ የቀረውን ፍሰት ይዘላል።
 3. ሙከራዎችን ያሂዳል።
-4. ለLinux፣ macOS እና Windows በamd64 እና arm64 የልቀት ባይነሪዎችን ይገነባል።
+4. ለLinux፣ macOS እና Windows በamd64 እና arm64 የልቀት ባይነሪዎችን ይገነባል። የLinux ባይነሪዎች በAlpine Docker ይገነባሉ እና ከmusl ጋር በstatic ይገናኛሉ፣ ስለዚህ glibc አያስፈልግም።
 5. ከእነዚህ ፋይሎች ጋር GitHub Release ያትማል:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

@@ -41,7 +41,7 @@ Alur kerja **Release** berjalan pada setiap push ke `master`:
 1. Membaca versi dari `internal/cli/help.go`.
 2. Melewati sisanya jika GitHub Release untuk versi itu sudah ada.
 3. Menjalankan pengujian.
-4. Membangun biner rilis untuk Linux, macOS, dan Windows pada amd64 dan arm64.
+4. Membangun biner rilis untuk Linux, macOS, dan Windows pada amd64 dan arm64. Biner Linux dibangun di kontainer Docker Alpine dan ditautkan secara statis ke musl, sehingga tidak memerlukan glibc.
 5. Menerbitkan GitHub Release dengan:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

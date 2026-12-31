@@ -41,7 +41,7 @@ CI, `master` dalına her push ve pull request’te aynı hedefi çalıştırır.
 1. Sürümü `internal/cli/help.go` dosyasından okur.
 2. Bu sürüm için GitHub Release zaten varsa geri kalanını atlar.
 3. Testleri çalıştırır.
-4. Linux, macOS ve Windows için amd64 ve arm64 sürüm ikililerini derler.
+4. Linux, macOS ve Windows için amd64 ve arm64 sürüm ikililerini derler. Linux ikilileri Alpine Docker kapsayıcısında derlenir ve musl ile statik bağlanır, bu yüzden glibc gerekmez.
 5. Şunları içeren bir GitHub Release yayımlar:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

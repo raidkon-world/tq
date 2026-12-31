@@ -41,7 +41,7 @@ CI 喺每次向 `master` 推送同發出拉取請求時執行同一個目標。
 1. 由 `internal/cli/help.go` 讀取版本。
 2. 如果該版本嘅 GitHub Release 已經存在，就跳過其餘步驟。
 3. 執行測試。
-4. 為 Linux、macOS 同 Windows 嘅 amd64 同 arm64 建置發佈二進位檔。
+4. 為 Linux、macOS 同 Windows 嘅 amd64 同 arm64 建置發佈二進位檔。 Linux 二進位檔會喺 Alpine Docker 容器入面建置，並且同 musl 靜態連結，所以唔使 glibc。
 5. 發佈包含以下檔案嘅 GitHub Release：
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

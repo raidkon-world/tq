@@ -67,5 +67,5 @@ Argumen bernama juga tersedia sebagai `$ARGS.named`. Argumen posisional adalah `
 
 ```bash
 tq --version
-# tq-0.0.2 (jq-1.8.1)
+# tq-0.0.3 (jq-1.8.1)
 ```

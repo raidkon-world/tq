@@ -1,6 +1,6 @@
 package cli
 
-const version = "0.0.2"
+const version = "0.0.3"
 const jqVersion = "1.8.1"
 
 func shortHelp() string {

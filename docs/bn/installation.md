@@ -5,6 +5,7 @@
 - Linux, macOS বা Windows
 - amd64 বা arm64
 - রিলিজ বাইনারির জন্য Go বা C কম্পাইলার লাগে না
+- Linux রিলিজ বাইনারি স্ট্যাটিকভাবে লিঙ্ক করা এবং glibc লাগে না
 
 ## GitHub Releases থেকে ইনস্টল
 

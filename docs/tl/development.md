@@ -41,7 +41,7 @@ Tumatakbo ang workflow na **Release** sa bawat push sa `master`:
 1. Binabasa ang bersyon mula sa `internal/cli/help.go`.
 2. Nilalaktawan ang natitira kung mayroon nang GitHub Release para sa bersyong iyon.
 3. Pinapatakbo ang mga pagsubok.
-4. Binubuo ang mga release binary para sa Linux, macOS, at Windows sa amd64 at arm64.
+4. Binubuo ang mga release binary para sa Linux, macOS, at Windows sa amd64 at arm64. Ang Linux binaries ay binubuo sa Alpine Docker container at statically linked sa musl, kaya hindi kailangan ang glibc.
 5. Naglalathala ng GitHub Release na may:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

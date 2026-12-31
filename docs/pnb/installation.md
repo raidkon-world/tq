@@ -5,6 +5,7 @@
 - Linux، macOS یا Windows
 - amd64 یا arm64
 - ریلیز بائنری لئی Go یا C کمپائلر دی لوڑ نہیں
+- Linux ریلیز بائنریز static لنک نیں تے glibc دی لوڑ نہیں
 
 ## GitHub Releases سے تنصیب
 

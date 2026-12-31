@@ -41,7 +41,7 @@ CI `master` پر ہر push اور pull request پر وہی ہدف چلاتا ہ�
 1. `internal/cli/help.go` سے ورژن پڑھتا ہے۔
 2. اگر اس ورژن کا GitHub Release پہلے سے موجود ہو تو باقی چھوڑ دیتا ہے۔
 3. ٹیسٹ چلاتا ہے۔
-4. Linux، macOS اور Windows کے amd64 اور arm64 کے لیے ریلیز بائنریز بناتا ہے۔
+4. Linux، macOS اور Windows کے amd64 اور arm64 کے لیے ریلیز بائنریز بناتا ہے۔ Linux بائنریز Alpine Docker کنٹینر میں بنتی ہیں اور musl کے ساتھ static لنک ہوتی ہیں، اس لیے glibc درکار نہیں۔
 5. ان فائلوں کے ساتھ GitHub Release شائع کرتا ہے:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

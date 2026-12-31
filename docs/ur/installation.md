@@ -5,6 +5,7 @@
 - Linux، macOS یا Windows
 - amd64 یا arm64
 - ریلیز بائنری کے لیے Go یا C کمپائلر درکار نہیں
+- Linux ریلیز بائنریز static لنک ہیں اور glibc درکار نہیں
 
 ## GitHub Releases سے تنصیب
 

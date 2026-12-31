@@ -41,7 +41,7 @@ CI بيشغّل نفس الهدف مع كل push وpull request لـ `master`.
 1. بيقرا الإصدار من `internal/cli/help.go`.
 2. بيتخطى باقي السير لو GitHub Release للإصدار ده موجود قبل كده.
 3. بيشغّل الاختبارات.
-4. بيبني ملفات تنفيذية للإصدار لـ Linux وmacOS وWindows على amd64 وarm64.
+4. بيبني ملفات تنفيذية للإصدار لـ Linux وmacOS وWindows على amd64 وarm64. ملفات Linux بتتبني في حاوية Alpine عن طريق Docker وبتتربط static مع musl، علشان كده مش محتاجة glibc.
 5. بينشر GitHub Release فيه:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

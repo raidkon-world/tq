@@ -41,7 +41,7 @@ CI `master`க்கு ஒவ்வொரு push மற்றும் pull re
 1. `internal/cli/help.go` இலிருந்து பதிப்பைப் படிக்கும்.
 2. அந்தப் பதிப்புக்கான GitHub Release ஏற்கனவே இருந்தால் மீதியைத் தவிர்க்கும்.
 3. சோதனைகளை இயக்கும்.
-4. Linux, macOS மற்றும் Windowsக்கான amd64 மற்றும் arm64 வெளியீட்டு இருமங்களை உருவாக்கும்.
+4. Linux, macOS மற்றும் Windowsக்கான amd64 மற்றும் arm64 வெளியீட்டு இருமங்களை உருவாக்கும். Linux இருமங்கள் Alpine Docker கொள்கலனில் உருவாக்கப்பட்டு musl உடன் நிலையாக இணைக்கப்படுகின்றன, எனவே glibc தேவையில்லை.
 5. இந்தக் கோப்புகளுடன் GitHub Release வெளியிடும்:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

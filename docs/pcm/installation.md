@@ -5,6 +5,7 @@
 - Linux, macOS, or Windows
 - amd64 or arm64
 - You no need Go or C compiler for release binary
+- Linux release binaries dey statically linked and dem no need glibc
 
 ## Install from GitHub Releases
 

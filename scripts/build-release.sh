@@ -24,14 +24,23 @@ if [[ "$GOOS" == "windows" ]] && command -v cygpath >/dev/null 2>&1; then
   cgo_prefix="$(cygpath -w "$PREFIX")"
 fi
 export CGO_CFLAGS="-I${cgo_prefix}/include"
-winlibs=""
+extralibs=""
+ldflags="-s -w"
 if [[ "$GOOS" == "windows" ]]; then
-  winlibs="-lshlwapi -pthread"
+  extralibs="-lshlwapi -pthread"
 fi
-export CGO_LDFLAGS="${cgo_prefix}/lib/libjq.a ${cgo_prefix}/lib/libonig.a -lm ${winlibs}"
+if [[ "$GOOS" == "linux" ]]; then
+  if ! (ldd --version 2>&1 || true) | grep -qi musl; then
+    echo "Linux release builds must use musl so the binary does not depend on glibc" >&2
+    exit 1
+  fi
+  extralibs="-lpthread"
+  ldflags="-s -w -linkmode external -extldflags -static"
+fi
+export CGO_LDFLAGS="${cgo_prefix}/lib/libjq.a ${cgo_prefix}/lib/libonig.a -lm ${extralibs}"
 
 make -C "$ROOT" libjq PREFIX="$PREFIX"
 
 mkdir -p "$OUT_DIR"
-go build -trimpath -ldflags="-s -w" -o "${OUT_DIR}/${artifact}" ./cmd/tq
+go build -trimpath -ldflags="${ldflags}" -o "${OUT_DIR}/${artifact}" ./cmd/tq
 echo "built ${OUT_DIR}/${artifact}"

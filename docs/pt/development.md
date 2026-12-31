@@ -41,7 +41,7 @@ O fluxo **Release** é executado em cada push para `master`:
 1. Lê a versão em `internal/cli/help.go`.
 2. Ignora o restante se já existir um GitHub Release para essa versão.
 3. Executa os testes.
-4. Compila binários de lançamento para Linux, macOS e Windows em amd64 e arm64.
+4. Compila binários de lançamento para Linux, macOS e Windows em amd64 e arm64. Os binários Linux são compilados num contentor Docker Alpine e ligados estaticamente ao musl, por isso não precisam de glibc.
 5. Publica um GitHub Release com:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

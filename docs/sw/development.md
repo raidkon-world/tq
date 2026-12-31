@@ -41,7 +41,7 @@ Mtiririko wa kazi wa **Release** huendeshwa kwa kila push kwenda `master`:
 1. Husoma toleo kutoka `internal/cli/help.go`.
 2. Huruka yaliyobaki ikiwa GitHub Release ya toleo hilo tayari ipo.
 3. Huendesha majaribio.
-4. Hujenga binary za toleo kwa Linux, macOS, na Windows kwenye amd64 na arm64.
+4. Hujenga binary za toleo kwa Linux, macOS, na Windows kwenye amd64 na arm64. Binary za Linux hujengwa kwenye kontena ya Docker ya Alpine na huunganishwa static na musl, kwa hiyo hazihitaji glibc.
 5. Huchapisha GitHub Release yenye:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

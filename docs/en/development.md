@@ -41,7 +41,7 @@ The **Release** workflow runs on every push to `master`:
 1. Reads the version from `internal/cli/help.go`.
 2. Skips the rest of the workflow if a GitHub Release for that version already exists.
 3. Runs tests.
-4. Builds release binaries for Linux, macOS, and Windows on amd64 and arm64.
+4. Builds release binaries for Linux, macOS, and Windows on amd64 and arm64. Linux binaries are built in an Alpine Docker container and statically linked against musl, so they do not require glibc.
 5. Creates the `v*` tag and publishes a GitHub Release with:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

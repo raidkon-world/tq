@@ -5,6 +5,7 @@
 - Linux, macOS ou Windows
 - amd64 ou arm64
 - Aucun compilateur Go ou C n’est requis pour un binaire de publication
+- Les binaires de publication Linux sont liés statiquement et n’ont pas besoin de glibc
 
 ## Installation depuis GitHub Releases
 

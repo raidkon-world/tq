@@ -41,7 +41,7 @@ CI `master` वर प्रत्येक push आणि pull request वर �
 1. `internal/cli/help.go` मधून आवृत्ती वाचतो.
 2. त्या आवृत्तीचा GitHub Release आधीच असल्यास उर्वरित टप्पे वगळतो.
 3. चाचण्या चालवतो.
-4. Linux, macOS आणि Windows साठी amd64 आणि arm64 रिलीझ बायनरी बिल्ड करतो.
+4. Linux, macOS आणि Windows साठी amd64 आणि arm64 रिलीझ बायनरी बिल्ड करतो. Linux बायनरी Alpine Docker कंटेनरमध्ये तयार होतात आणि musl सोबत स्टॅटिक लिंक होतात, त्यामुळे glibc लागत नाही.
 5. या फाइल्ससह GitHub Release प्रकाशित करतो:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`

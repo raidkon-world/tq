@@ -5,6 +5,7 @@
 - Linux, macOS ou Windows
 - amd64 ou arm64
 - Não é necessário Go nem compilador C para um binário de lançamento
+- Os binários de lançamento do Linux são ligados estaticamente e não precisam de glibc
 
 ## Instalar a partir do GitHub Releases
 

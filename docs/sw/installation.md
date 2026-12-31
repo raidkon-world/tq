@@ -5,6 +5,7 @@
 - Linux, macOS, au Windows
 - amd64 au arm64
 - Go au mkusanyaji wa C hauhitajiki kwa binary ya toleo
+- Binary za toleo za Linux zimeunganishwa static na hazihitaji glibc
 
 ## Sakinisha kutoka GitHub Releases
 

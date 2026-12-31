@@ -5,6 +5,7 @@
 - Linux, macOS o Windows
 - amd64 o arm64
 - No se necesita Go ni un compilador de C para un binario de publicación
+- Los binarios de publicación de Linux están enlazados estáticamente y no requieren glibc
 
 ## Instalar desde GitHub Releases
 

@@ -5,6 +5,7 @@
 - Linux、macOS 或 Windows
 - amd64 或 arm64
 - 用發佈版二進位檔唔使 Go 或者 C 編譯器
+- Linux 發佈版二進位檔係靜態連結，唔使 glibc
 
 ## 由 GitHub Releases 安裝
 

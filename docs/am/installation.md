@@ -5,6 +5,7 @@
 - Linux፣ macOS ወይም Windows
 - amd64 ወይም arm64
 - ለልቀት ባይነሪ Go ወይም የC አጠናቃሪ አያስፈልግም
+- የLinux የልቀት ባይነሪዎች በstatic ተገናኝተዋል እና glibc አያስፈልጋቸውም
 
 ## ከGitHub Releases መጫን
 

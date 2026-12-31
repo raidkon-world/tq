@@ -5,6 +5,7 @@
 - Linux、macOS 或者 Windows
 - amd64 或者 arm64
 - 用发布版二进制勿需要 Go 或者 C 编译器
+- Linux 发布版二进制是静态链接，勿需要 glibc
 
 ## 从 GitHub Releases 安装
 
