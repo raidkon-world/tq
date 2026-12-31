@@ -7,7 +7,7 @@ GOARCH ?= $(shell go env GOARCH)
 
 export CGO_ENABLED := 1
 export CGO_CFLAGS := -I$(abspath $(PREFIX))/include
-export CGO_LDFLAGS := $(abspath $(PREFIX))/lib/libjq.a $(abspath $(PREFIX))/lib/libonig.a -lm $(if $(filter windows,$(GOOS)),-lshlwapi,)
+export CGO_LDFLAGS := $(abspath $(PREFIX))/lib/libjq.a $(abspath $(PREFIX))/lib/libonig.a -lm $(if $(filter windows,$(GOOS)),-lshlwapi -pthread,)
 
 .PHONY: all libjq build test cover dist clean
 

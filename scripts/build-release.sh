@@ -26,7 +26,7 @@ fi
 export CGO_CFLAGS="-I${cgo_prefix}/include"
 winlibs=""
 if [[ "$GOOS" == "windows" ]]; then
-  winlibs="-lshlwapi"
+  winlibs="-lshlwapi -pthread"
 fi
 export CGO_LDFLAGS="${cgo_prefix}/lib/libjq.a ${cgo_prefix}/lib/libonig.a -lm ${winlibs}"
 
