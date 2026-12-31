@@ -36,12 +36,13 @@ CI 在每次向 `master` 推送和发起拉取请求时运行同一目标。
 
 ## 发布
 
-**Release** 工作流：
+**Release** 工作流在每次推送到 `master` 时运行：
 
-1. 在手动以 `v0.0.1` 这类版本启动时创建标签，或由推送的 `v*` 标签触发。
-2. 运行测试。
-3. 为 Linux、macOS 和 Windows 的 amd64 与 arm64 构建发布二进制。
-4. 发布包含以下文件的 GitHub Release：
+1. 从 `internal/cli/help.go` 读取版本。
+2. 如果该版本的 GitHub Release 已存在，则跳过其余步骤。
+3. 运行测试。
+4. 为 Linux、macOS 和 Windows 的 amd64 与 arm64 构建发布二进制。
+5. 发布包含以下文件的 GitHub Release：
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

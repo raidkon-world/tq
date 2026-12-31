@@ -36,12 +36,13 @@ CI 勒每次向 `master` 推送搭发出拉取请求个辰光执行同一个目�
 
 ## 发布
 
-**Release** 工作流：
+**Release** 工作流勒 `master` 个每次 push 侪会运行：
 
-1. 手动用 `v0.0.1` 箇种版本启动个辰光创建标签，或者由推送个 `v*` 标签触发。
-2. 运行测试。
-3. 为 Linux、macOS 搭 Windows 个 amd64 搭 arm64 构建发布二进制。
-4. 发布包含以下文件的 GitHub Release：
+1. 从 `internal/cli/help.go` 读取版本。
+2. 如果该版本个 GitHub Release 已经存在，就跳过其余步骤。
+3. 运行测试。
+4. 为 Linux、macOS 搭 Windows 个 amd64 搭 arm64 构建发布二进制。
+5. 发布包含以下文件的 GitHub Release：
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

@@ -36,12 +36,13 @@ A CI executa o mesmo alvo em cada push e pull request para `master`.
 
 ## Lançamentos
 
-O fluxo **Release**:
+O fluxo **Release** é executado em cada push para `master`:
 
-1. Cria uma etiqueta quando iniciado manualmente com uma versão como `v0.0.1`, ou executa a partir de uma etiqueta `v*` enviada.
-2. Executa os testes.
-3. Compila binários de lançamento para Linux, macOS e Windows em amd64 e arm64.
-4. Publica um GitHub Release com:
+1. Lê a versão em `internal/cli/help.go`.
+2. Ignora o restante se já existir um GitHub Release para essa versão.
+3. Executa os testes.
+4. Compila binários de lançamento para Linux, macOS e Windows em amd64 e arm64.
+5. Publica um GitHub Release com:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

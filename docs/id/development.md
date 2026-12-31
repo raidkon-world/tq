@@ -36,12 +36,13 @@ CI menjalankan target yang sama pada setiap push dan pull request ke `master`.
 
 ## Rilis
 
-Alur kerja **Release**:
+Alur kerja **Release** berjalan pada setiap push ke `master`:
 
-1. Membuat tag saat dijalankan secara manual dengan versi seperti `v0.0.1`, atau berjalan dari tag `v*` yang didorong.
-2. Menjalankan pengujian.
-3. Membangun biner rilis untuk Linux, macOS, dan Windows pada amd64 dan arm64.
-4. Menerbitkan GitHub Release dengan:
+1. Membaca versi dari `internal/cli/help.go`.
+2. Melewati sisanya jika GitHub Release untuk versi itu sudah ada.
+3. Menjalankan pengujian.
+4. Membangun biner rilis untuk Linux, macOS, dan Windows pada amd64 dan arm64.
+5. Menerbitkan GitHub Release dengan:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

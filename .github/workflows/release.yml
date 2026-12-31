@@ -1,18 +1,16 @@
 name: Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Tag to create and release, for example v0.0.1"
-        required: true
-        type: string
   push:
-    tags:
-      - "v*"
+    branches: [master, main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   prepare:
@@ -21,65 +19,59 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
       tag: ${{ steps.meta.outputs.tag }}
+      skip: ${{ steps.meta.outputs.skip }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Resolve version
+      - name: Resolve version and check existing release
         id: meta
-        run: |
-          set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            raw="${{ github.event.inputs.version }}"
-          else
-            raw="${GITHUB_REF_NAME}"
-          fi
-          raw="${raw#v}"
-          if ! printf '%s' "$raw" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
-            echo "invalid version: $raw" >&2
-            exit 1
-          fi
-          echo "version=${raw}" >> "$GITHUB_OUTPUT"
-          echo "tag=v${raw}" >> "$GITHUB_OUTPUT"
-
-      - name: Create tag
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="v${{ steps.meta.outputs.version }}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git rev-parse "$tag" >/dev/null 2>&1; then
-            existing="$(git rev-parse "$tag^{}")"
-            head="$(git rev-parse HEAD)"
-            if [ "$existing" = "$head" ]; then
-              echo "tag $tag already exists on this commit"
-              exit 0
-            fi
-            if gh release view "$tag" >/dev/null 2>&1; then
-              echo "tag $tag already exists on $existing and a GitHub Release is published" >&2
-              exit 1
-            fi
-            echo "moving unpublished tag $tag from $existing to $head"
-            git push origin ":refs/tags/$tag"
-            git tag -d "$tag" >/dev/null 2>&1 || true
+          raw="$(sed -n 's/^const version = "\([^"]*\)"$/\1/p' internal/cli/help.go)"
+          if ! printf '%s' "$raw" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
+            echo "invalid version in internal/cli/help.go: ${raw:-<empty>}" >&2
+            exit 1
           fi
-          git tag -a "$tag" -m "Release $tag"
-          git push origin "$tag"
+          tag="v${raw}"
+          echo "version=${raw}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+          git fetch --tags --force origin
+          tag_exists=0
+          release_exists=0
+          if git rev-parse "$tag" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
+            tag_exists=1
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            release_exists=1
+          fi
+
+          if [ "$release_exists" -eq 1 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "GitHub Release ${tag} already exists; skipping build and publish"
+            exit 0
+          fi
+          if [ "$tag_exists" -eq 1 ]; then
+            echo "tag ${tag} exists without a GitHub Release; continuing so the release can be published"
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "no GitHub Release for ${tag}; will build and publish"
 
   test:
     name: Test
     needs: [prepare]
+    if: needs.prepare.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.ref }}
+          ref: ${{ github.sha }}
 
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -96,6 +88,7 @@ jobs:
   build:
     name: Build ${{ matrix.goos }}/${{ matrix.goarch }}
     needs: [prepare, test]
+    if: needs.prepare.outputs.skip != 'true'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -123,7 +116,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.ref }}
+          ref: ${{ github.sha }}
 
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -183,12 +176,41 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: [prepare, build]
+    if: needs.prepare.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.ref }}
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Create tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${{ needs.prepare.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --tags --force origin
+          if git rev-parse "$tag" >/dev/null 2>&1; then
+            existing="$(git rev-parse "$tag^{}")"
+            head="$(git rev-parse HEAD)"
+            if [ "$existing" = "$head" ]; then
+              echo "tag $tag already exists on this commit"
+              exit 0
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "tag $tag already exists on $existing and a GitHub Release is published" >&2
+              exit 1
+            fi
+            echo "moving unpublished tag $tag from $existing to $head"
+            git push origin ":refs/tags/$tag"
+            git tag -d "$tag" >/dev/null 2>&1 || true
+          fi
+          git tag -a "$tag" -m "Release $tag"
+          git push origin "$tag"
 
       - name: Download binaries
         uses: actions/download-artifact@v4

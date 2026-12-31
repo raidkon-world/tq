@@ -36,12 +36,13 @@ CI, `master` dalına her push ve pull request’te aynı hedefi çalıştırır.
 
 ## Sürümler
 
-**Release** iş akışı:
+**Release** iş akışı `master` dalına yapılan her push'ta çalışır:
 
-1. `v0.0.1` gibi bir sürümle elle başlatıldığında etiket oluşturur veya itilmiş bir `v*` etiketinden çalışır.
-2. Testleri çalıştırır.
-3. Linux, macOS ve Windows için amd64 ve arm64 sürüm ikililerini derler.
-4. Şunları içeren bir GitHub Release yayımlar:
+1. Sürümü `internal/cli/help.go` dosyasından okur.
+2. Bu sürüm için GitHub Release zaten varsa geri kalanını atlar.
+3. Testleri çalıştırır.
+4. Linux, macOS ve Windows için amd64 ve arm64 sürüm ikililerini derler.
+5. Şunları içeren bir GitHub Release yayımlar:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

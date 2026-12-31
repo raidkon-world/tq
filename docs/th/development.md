@@ -36,12 +36,13 @@ CI รันเป้าหมายเดียวกันทุกครั�
 
 ## การออกรุ่น
 
-เวิร์กโฟลว์ **Release**:
+เวิร์กโฟลว์ **Release** ทำงานทุกครั้งที่ push ไปยัง `master`:
 
-1. สร้างแท็กเมื่อเริ่มด้วยตนเองด้วยรุ่นเช่น `v0.0.1` หรือรันจากแท็ก `v*` ที่พุชมา
-2. รันการทดสอบ
-3. สร้างไบนารีรุ่นสำหรับ Linux macOS และ Windows บน amd64 และ arm64
-4. เผยแพร่ GitHub Release พร้อม:
+1. อ่านรุ่นจาก `internal/cli/help.go`
+2. ข้ามส่วนที่เหลือหากมี GitHub Release ของรุ่นนั้นอยู่แล้ว
+3. รันการทดสอบ
+4. สร้างไบนารีรุ่นสำหรับ Linux macOS และ Windows บน amd64 และ arm64
+5. เผยแพร่ GitHub Release พร้อม:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

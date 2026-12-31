@@ -124,7 +124,7 @@ make test
 make cover   # fails if statement coverage is below 100%
 ```
 
-GitHub Actions runs the same coverage target on push and pull request. The Release workflow can create a tag, build the binaries, and publish a GitHub Release.
+GitHub Actions runs the same coverage target on push and pull request. On every push to `master`, the Release workflow reads the version from the code. If a GitHub Release for that version already exists, it skips. Otherwise it creates the tag, builds the binaries, and publishes a GitHub Release.
 
 ## License
 

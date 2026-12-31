@@ -36,12 +36,13 @@ CI は `master` への各 push と pull request で同じターゲットを実�
 
 ## リリース
 
-**Release** ワークフロー:
+**Release** ワークフローは `master` への各 push で実行されます:
 
-1. `v0.0.1` のようなバージョンで手動起動したときにタグを作るか、push された `v*` タグから実行します。
-2. テストを実行します。
-3. Linux、macOS、Windows の amd64 と arm64 向けリリースバイナリをビルドします。
-4. 次を含む GitHub Release を公開します:
+1. `internal/cli/help.go` からバージョンを読み取ります。
+2. そのバージョンの GitHub Release が既にある場合は残りをスキップします。
+3. テストを実行します。
+4. Linux、macOS、Windows の amd64 と arm64 向けリリースバイナリをビルドします。
+5. 次を含む GitHub Release を公開します:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

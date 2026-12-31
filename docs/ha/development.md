@@ -36,12 +36,13 @@ CI yana gudanar da wannan manufa a kowane push da pull request zuwa `master`.
 
 ## Fitarwa
 
-Aikin **Release**:
+Aikin **Release** yana gudana a kowane push zuwa `master`:
 
-1. Yana ƙirƙirar alama lokacin da aka fara da hannu da sigar kamar `v0.0.1`, ko yana aiki daga alamar `v*` da aka tura.
-2. Yana gudanar da gwaje-gwaje.
-3. Yana gina binary na fitarwa don Linux, macOS, da Windows a amd64 da arm64.
-4. Yana buga GitHub Release tare da:
+1. Yana karanta sigar daga `internal/cli/help.go`.
+2. Yana tsallake sauran idan GitHub Release na wannan sigar ya riga ya kasance.
+3. Yana gudanar da gwaje-gwaje.
+4. Yana gina binary na fitarwa don Linux, macOS, da Windows a amd64 da arm64.
+5. Yana buga GitHub Release tare da:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

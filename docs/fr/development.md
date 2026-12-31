@@ -36,12 +36,13 @@ La CI exécute la même cible à chaque push et pull request vers `master`.
 
 ## Publications
 
-Le workflow **Release** :
+Le workflow **Release** s’exécute à chaque push vers `master` :
 
-1. Crée une étiquette lorsqu’il est lancé à la main avec une version telle que `v0.0.1`, ou s’exécute depuis une étiquette `v*` poussée.
-2. Exécute les tests.
-3. Compile les binaires de publication pour Linux, macOS et Windows en amd64 et arm64.
-4. Publie une GitHub Release avec :
+1. Lit la version dans `internal/cli/help.go`.
+2. Ignore le reste si une GitHub Release existe déjà pour cette version.
+3. Exécute les tests.
+4. Compile les binaires de publication pour Linux, macOS et Windows en amd64 et arm64.
+5. Publie une GitHub Release avec :
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

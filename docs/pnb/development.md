@@ -36,12 +36,13 @@ CI `master` تے ہر push تے pull request تے اوہی ہدف چلاندا �
 
 ## ریلیز
 
-**Release** ورک فلو:
+**Release** ورک فلو `master` تے ہر push تے چلدا اے:
 
-1. `v0.0.1` ورگے ورژن نال دستی شروع کرن تے ٹیگ بناندا اے، یا دھکیلے گئے `v*` ٹیگ توں چلدا اے۔
-2. ٹیسٹ چلاندا اے۔
-3. Linux، macOS تے Windows دے amd64 تے arm64 لئی ریلیز بائنریز بناندا اے۔
-4. ایہناں فائلاں نال GitHub Release شائع کردا اے:
+1. `internal/cli/help.go` توں ورژن پڑھدا اے۔
+2. جے اوس ورژن دا GitHub Release پہلاں موجود ہووے تے باقی چھڈ دیندا اے۔
+3. ٹیسٹ چلاندا اے۔
+4. Linux، macOS تے Windows دے amd64 تے arm64 لئی ریلیز بائنریز بناندا اے۔
+5. ایہناں فائلاں نال GitHub Release شائع کردا اے:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

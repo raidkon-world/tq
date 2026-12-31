@@ -36,12 +36,13 @@ make cover
 
 ## الإصدارات
 
-سير عمل **Release**:
+يعمل سير عمل **Release** عند كل دفع إلى `master`:
 
-1. ينشئ وسماً عند التشغيل اليدوي بإصدار مثل `v0.0.1`، أو يعمل من وسم `v*` مدفوع.
-2. يشغّل الاختبارات.
-3. يبني ملفات تنفيذية للإصدار لأنظمة Linux وmacOS وWindows على amd64 وarm64.
-4. ينشر GitHub Release يتضمن:
+1. يقرأ الإصدار من `internal/cli/help.go`.
+2. يتجاوز بقية السير إذا كان GitHub Release لهذا الإصدار موجوداً مسبقاً.
+3. يشغّل الاختبارات.
+4. يبني ملفات تنفيذية للإصدار لأنظمة Linux وmacOS وWindows على amd64 وarm64.
+5. ينشر GitHub Release يتضمن:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

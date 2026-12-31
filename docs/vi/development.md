@@ -36,12 +36,13 @@ CI chạy cùng mục tiêu trên mỗi lần đẩy và yêu cầu kéo tới `
 
 ## Phát hành
 
-Quy trình **Release**:
+Quy trình **Release** chạy trên mỗi lần push lên `master`:
 
-1. Tạo thẻ khi chạy thủ công với phiên bản như `v0.0.1`, hoặc chạy từ thẻ `v*` đã đẩy.
-2. Chạy kiểm thử.
-3. Dựng tệp nhị phân phát hành cho Linux, macOS và Windows trên amd64 và arm64.
-4. Xuất bản GitHub Release với:
+1. Đọc phiên bản từ `internal/cli/help.go`.
+2. Bỏ qua phần còn lại nếu GitHub Release cho phiên bản đó đã tồn tại.
+3. Chạy kiểm thử.
+4. Dựng tệp nhị phân phát hành cho Linux, macOS và Windows trên amd64 và arm64.
+5. Xuất bản GitHub Release với:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

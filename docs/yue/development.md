@@ -36,12 +36,13 @@ CI 喺每次向 `master` 推送同發出拉取請求時執行同一個目標。
 
 ## 發佈
 
-**Release** 工作流程：
+**Release** 工作流程會喺每次 push 去 `master` 時執行：
 
-1. 手動用 `v0.0.1` 呢類版本啟動時建立標籤，或者由推送嘅 `v*` 標籤觸發。
-2. 執行測試。
-3. 為 Linux、macOS 同 Windows 嘅 amd64 同 arm64 建置發佈二進位檔。
-4. 發佈包含以下檔案嘅 GitHub Release：
+1. 由 `internal/cli/help.go` 讀取版本。
+2. 如果該版本嘅 GitHub Release 已經存在，就跳過其餘步驟。
+3. 執行測試。
+4. 為 Linux、macOS 同 Windows 嘅 amd64 同 arm64 建置發佈二進位檔。
+5. 發佈包含以下檔案嘅 GitHub Release：
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

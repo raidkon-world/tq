@@ -36,12 +36,13 @@ CI dey run the same target for every push and pull request go `master`.
 
 ## Releases
 
-The **Release** workflow:
+The **Release** workflow dey run for every push to `master`:
 
-1. E go create tag when you start am by hand with version like `v0.0.1`, or e go run from pushed `v*` tag.
-2. E go run tests.
-3. E go build release binaries for Linux, macOS, and Windows for amd64 and arm64.
-4. E go publish GitHub Release with:
+1. E go read the version from `internal/cli/help.go`.
+2. E go skip the rest if GitHub Release for that version don already dey.
+3. E go run tests.
+4. E go build release binaries for Linux, macOS, and Windows for amd64 and arm64.
+5. E go publish GitHub Release with:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

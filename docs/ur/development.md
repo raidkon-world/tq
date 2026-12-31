@@ -36,12 +36,13 @@ CI `master` پر ہر push اور pull request پر وہی ہدف چلاتا ہ�
 
 ## ریلیز
 
-**Release** ورک فلو:
+**Release** ورک فلو `master` پر ہر push پر چلتا ہے:
 
-1. `v0.0.1` جیسے ورژن کے ساتھ دستی شروع کرنے پر ٹیگ بناتا ہے، یا دھکیلے گئے `v*` ٹیگ سے چلتا ہے۔
-2. ٹیسٹ چلاتا ہے۔
-3. Linux، macOS اور Windows کے amd64 اور arm64 کے لیے ریلیز بائنریز بناتا ہے۔
-4. ان فائلوں کے ساتھ GitHub Release شائع کرتا ہے:
+1. `internal/cli/help.go` سے ورژن پڑھتا ہے۔
+2. اگر اس ورژن کا GitHub Release پہلے سے موجود ہو تو باقی چھوڑ دیتا ہے۔
+3. ٹیسٹ چلاتا ہے۔
+4. Linux، macOS اور Windows کے amd64 اور arm64 کے لیے ریلیز بائنریز بناتا ہے۔
+5. ان فائلوں کے ساتھ GitHub Release شائع کرتا ہے:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

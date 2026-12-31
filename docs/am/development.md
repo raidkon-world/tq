@@ -36,12 +36,13 @@ CI በእያንዳንዱ push እና pull request ወደ `master` ተመሳሳ�
 
 ## ልቀቶች
 
-የ**Release** የስራ ፍሰት:
+የ**Release** የስራ ፍሰት በእያንዳንዱ ወደ `master` push ይሰራል:
 
-1. እንደ `v0.0.1` ባለ ስሪት በእጅ ሲጀመር መለያ ይፈጥራል፣ ወይም ከተገፋ `v*` መለያ ይሰራል።
-2. ሙከራዎችን ያሂዳል።
-3. ለLinux፣ macOS እና Windows በamd64 እና arm64 የልቀት ባይነሪዎችን ይገነባል።
-4. ከእነዚህ ፋይሎች ጋር GitHub Release ያትማል:
+1. ስሪቱን ከ `internal/cli/help.go` ያነባል።
+2. ለዚያ ስሪት GitHub Release አስቀድሞ ካለ የቀረውን ፍሰት ይዘላል።
+3. ሙከራዎችን ያሂዳል።
+4. ለLinux፣ macOS እና Windows በamd64 እና arm64 የልቀት ባይነሪዎችን ይገነባል።
+5. ከእነዚህ ፋይሎች ጋር GitHub Release ያትማል:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

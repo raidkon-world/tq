@@ -36,12 +36,13 @@ CI huendesha lengo lilelile kwenye kila push na pull request kwenda `master`.
 
 ## Matoleo
 
-Mtiririko wa kazi wa **Release**:
+Mtiririko wa kazi wa **Release** huendeshwa kwa kila push kwenda `master`:
 
-1. Huunda lebo unapoanzishwa kwa mkono na toleo kama `v0.0.1`, au huendeshwa kutoka lebo `v*` iliyosukumwa.
-2. Huendesha majaribio.
-3. Hujenga binary za toleo kwa Linux, macOS, na Windows kwenye amd64 na arm64.
-4. Huchapisha GitHub Release yenye:
+1. Husoma toleo kutoka `internal/cli/help.go`.
+2. Huruka yaliyobaki ikiwa GitHub Release ya toleo hilo tayari ipo.
+3. Huendesha majaribio.
+4. Hujenga binary za toleo kwa Linux, macOS, na Windows kwenye amd64 na arm64.
+5. Huchapisha GitHub Release yenye:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

@@ -36,12 +36,13 @@ CI `master` वर प्रत्येक push आणि pull request वर �
 
 ## रिलीझ
 
-**Release** वर्कफ्लो:
+**Release** वर्कफ्लो `master` वरील प्रत्येक push वर चालतो:
 
-1. `v0.0.1` सारख्या आवृत्तीसह मॅन्युअली सुरू केल्यावर टॅग तयार करतो, किंवा पुश केलेल्या `v*` टॅगवरून चालतो.
-2. चाचण्या चालवतो.
-3. Linux, macOS आणि Windows साठी amd64 आणि arm64 रिलीझ बायनरी बिल्ड करतो.
-4. या फाइल्ससह GitHub Release प्रकाशित करतो:
+1. `internal/cli/help.go` मधून आवृत्ती वाचतो.
+2. त्या आवृत्तीचा GitHub Release आधीच असल्यास उर्वरित टप्पे वगळतो.
+3. चाचण्या चालवतो.
+4. Linux, macOS आणि Windows साठी amd64 आणि arm64 रिलीझ बायनरी बिल्ड करतो.
+5. या फाइल्ससह GitHub Release प्रकाशित करतो:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

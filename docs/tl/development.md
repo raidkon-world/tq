@@ -36,12 +36,13 @@ Pinapatakbo ng CI ang parehong target sa bawat push at pull request papunta sa `
 
 ## Mga release
 
-Ang workflow na **Release**:
+Tumatakbo ang workflow na **Release** sa bawat push sa `master`:
 
-1. Gumagawa ng tag kapag manu-manong sinimulan na may bersyong gaya ng `v0.0.1`, o tumatakbo mula sa na-push na tag na `v*`.
-2. Pinapatakbo ang mga pagsubok.
-3. Binubuo ang mga release binary para sa Linux, macOS, at Windows sa amd64 at arm64.
-4. Naglalathala ng GitHub Release na may:
+1. Binabasa ang bersyon mula sa `internal/cli/help.go`.
+2. Nilalaktawan ang natitira kung mayroon nang GitHub Release para sa bersyong iyon.
+3. Pinapatakbo ang mga pagsubok.
+4. Binubuo ang mga release binary para sa Linux, macOS, at Windows sa amd64 at arm64.
+5. Naglalathala ng GitHub Release na may:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

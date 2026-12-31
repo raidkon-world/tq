@@ -36,12 +36,13 @@ CI runs the same target on every push and pull request to `master`.
 
 ## Releases
 
-The **Release** workflow:
+The **Release** workflow runs on every push to `master`:
 
-1. Creates a tag when started manually with a version such as `v0.0.1`, or runs from a pushed `v*` tag.
-2. Runs tests.
-3. Builds release binaries for Linux, macOS, and Windows on amd64 and arm64.
-4. Publishes a GitHub Release with:
+1. Reads the version from `internal/cli/help.go`.
+2. Skips the rest of the workflow if a GitHub Release for that version already exists.
+3. Runs tests.
+4. Builds release binaries for Linux, macOS, and Windows on amd64 and arm64.
+5. Creates the `v*` tag and publishes a GitHub Release with:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

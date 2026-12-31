@@ -36,12 +36,13 @@ CI ejecuta el mismo objetivo en cada push y pull request hacia `master`.
 
 ## Publicaciones
 
-El flujo **Release**:
+El flujo **Release** se ejecuta en cada push a `master`:
 
-1. Crea una etiqueta al iniciarse a mano con una versión como `v0.0.1`, o se ejecuta desde una etiqueta `v*` enviada.
-2. Ejecuta las pruebas.
-3. Compila binarios de publicación para Linux, macOS y Windows en amd64 y arm64.
-4. Publica un GitHub Release con:
+1. Lee la versión desde `internal/cli/help.go`.
+2. Omite el resto si ya existe un GitHub Release para esa versión.
+3. Ejecuta las pruebas.
+4. Compila binarios de publicación para Linux, macOS y Windows en amd64 y arm64.
+5. Publica un GitHub Release con:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

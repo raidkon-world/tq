@@ -36,12 +36,13 @@ CI `master`-এ প্রতিটি push ও pull request-এ একই লক
 
 ## রিলিজ
 
-**Release** ওয়ার্কফ্লো:
+**Release** ওয়ার্কফ্লো `master`-এ প্রতিটি push-এ চলে:
 
-1. `v0.0.1`-এর মতো সংস্করণ দিয়ে ম্যানুয়ালি চালালে ট্যাগ তৈরি করে, অথবা পুশ করা `v*` ট্যাগ থেকে চলে।
-2. পরীক্ষা চালায়।
-3. Linux, macOS ও Windows-এর amd64 ও arm64-এর জন্য রিলিজ বাইনারি বিল্ড করে।
-4. এই ফাইলসহ GitHub Release প্রকাশ করে:
+1. `internal/cli/help.go` থেকে সংস্করণ পড়ে।
+2. সেই সংস্করণের GitHub Release আগে থেকে থাকলে বাকি ধাপ এড়িয়ে যায়।
+3. পরীক্ষা চালায়।
+4. Linux, macOS ও Windows-এর amd64 ও arm64-এর জন্য রিলিজ বাইনারি বিল্ড করে।
+5. এই ফাইলসহ GitHub Release প্রকাশ করে:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

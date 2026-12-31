@@ -36,12 +36,13 @@ CI بيشغّل نفس الهدف مع كل push وpull request لـ `master`.
 
 ## الإصدارات
 
-سير عمل **Release**:
+سير عمل **Release** بيشتغل مع كل push على `master`:
 
-1. بيعمل وسم لما يتشغّل يدوي بإصدار زي `v0.0.1`، أو بيشتغل من وسم `v*` متبعت.
-2. بيشغّل الاختبارات.
-3. بيبني ملفات تنفيذية للإصدار لـ Linux وmacOS وWindows على amd64 وarm64.
-4. بينشر GitHub Release فيه:
+1. بيقرا الإصدار من `internal/cli/help.go`.
+2. بيتخطى باقي السير لو GitHub Release للإصدار ده موجود قبل كده.
+3. بيشغّل الاختبارات.
+4. بيبني ملفات تنفيذية للإصدار لـ Linux وmacOS وWindows على amd64 وarm64.
+5. بينشر GitHub Release فيه:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

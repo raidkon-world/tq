@@ -36,12 +36,13 @@ CI همان هدف را در هر push و pull request به `master` اجرا م
 
 ## انتشارها
 
-گردش‌کار **Release**:
+گردش‌کار **Release** با هر push به `master` اجرا می‌شود:
 
-1. هنگام اجرای دستی با نسخه‌ای مانند `v0.0.1` برچسب می‌سازد، یا از برچسب `v*` ارسال‌شده اجرا می‌شود.
-2. آزمون‌ها را اجرا می‌کند.
-3. باینری‌های انتشار را برای Linux، macOS و Windows روی amd64 و arm64 می‌سازد.
-4. یک GitHub Release با این موارد منتشر می‌کند:
+1. نسخه را از `internal/cli/help.go` می‌خواند.
+2. اگر GitHub Release آن نسخه از قبل وجود داشته باشد، بقیه را رد می‌کند.
+3. آزمون‌ها را اجرا می‌کند.
+4. باینری‌های انتشار را برای Linux، macOS و Windows روی amd64 و arm64 می‌سازد.
+5. یک GitHub Release با این موارد منتشر می‌کند:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

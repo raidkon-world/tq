@@ -36,12 +36,13 @@ CI는 `master`로의 모든 push와 pull request에서 같은 대상을 실행�
 
 ## 릴리스
 
-**Release** 워크플로:
+**Release** 워크플로는 `master`로의 모든 push에서 실행됩니다:
 
-1. `v0.0.1`과 같은 버전으로 수동 시작할 때 태그를 만들거나, 푸시된 `v*` 태그에서 실행합니다.
-2. 테스트를 실행합니다.
-3. Linux, macOS, Windows의 amd64 및 arm64용 릴리스 바이너리를 빌드합니다.
-4. 다음을 포함한 GitHub Release를 게시합니다:
+1. `internal/cli/help.go`에서 버전을 읽습니다.
+2. 해당 버전의 GitHub Release가 이미 있으면 나머지를 건너뜁니다.
+3. 테스트를 실행합니다.
+4. Linux, macOS, Windows의 amd64 및 arm64용 릴리스 바이너리를 빌드합니다.
+5. 다음을 포함한 GitHub Release를 게시합니다:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

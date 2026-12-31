@@ -36,12 +36,13 @@ CI запускает ту же цель при каждом push и pull reques
 
 ## Релизы
 
-Процесс **Release**:
+Процесс **Release** запускается при каждом push в `master`:
 
-1. Создаёт тег при ручном запуске с версией вроде `v0.0.1` или выполняется от отправленного тега `v*`.
-2. Запускает тесты.
-3. Собирает релизные бинарники для Linux, macOS и Windows на amd64 и arm64.
-4. Публикует GitHub Release с файлами:
+1. Читает версию из `internal/cli/help.go`.
+2. Пропускает остальной процесс, если GitHub Release для этой версии уже существует.
+3. Запускает тесты.
+4. Собирает релизные бинарники для Linux, macOS и Windows на amd64 и arm64.
+5. Создаёт тег `v*` и публикует GitHub Release с файлами:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`

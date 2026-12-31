@@ -36,12 +36,13 @@ CI `master` पर प्रत्येक push और pull request पर व�
 
 ## रिलीज़
 
-**Release** वर्कफ़्लो:
+**Release** वर्कफ़्लो `master` पर हर push पर चलता है:
 
-1. `v0.0.1` जैसे संस्करण के साथ मैन्युअल शुरू करने पर टैग बनाता है, या पुश किए गए `v*` टैग से चलता है।
-2. परीक्षण चलाता है।
-3. Linux, macOS और Windows के amd64 और arm64 के लिए रिलीज़ बाइनरी बनाता है।
-4. इन फ़ाइलों के साथ GitHub Release प्रकाशित करता है:
+1. `internal/cli/help.go` से संस्करण पढ़ता है।
+2. यदि उस संस्करण का GitHub Release पहले से मौजूद है, तो बाकी चरण छोड़ देता है।
+3. परीक्षण चलाता है।
+4. Linux, macOS और Windows के amd64 और arm64 के लिए रिलीज़ बाइनरी बनाता है।
+5. इन फ़ाइलों के साथ GitHub Release प्रकाशित करता है:
    - `tq.linux.amd64`, `tq.linux.arm64`
    - `tq.darwin.amd64`, `tq.darwin.arm64`
    - `tq.windows.amd64.exe`, `tq.windows.arm64.exe`
